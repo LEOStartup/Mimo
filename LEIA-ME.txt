@@ -1,0 +1,9 @@
+Mimo — mamadas do bebê (PWA)
+
+1. Publique o conteúdo desta pasta na raiz de um site HTTPS (por exemplo Netlify Drop).
+2. Abra a URL no Chrome do Android e use o menu > Instalar aplicativo (no iPhone: Compartilhar > Adicionar à Tela de Início).
+3. Abra pelo ícone instalado para usar em tela cheia.
+
+Dados: ficam somente no aparelho (localStorage). Em Ajustes há dados de exemplo, exportação em CSV e apagar tudo.
+Alarme: toca com o app aberto ou em segundo plano. Com o app fechado, navegadores não garantem o aviso; use também o alarme do relógio ou "Adicionar ao calendário".
+Atualização: publique sobre a versão anterior no mesmo endereço; feche e reabra o app (e recarregue uma vez online, se necessário).
