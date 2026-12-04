@@ -31,6 +31,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y;-webkit-touch-callout:none}
 html{background:#2f1e63}
+*{-webkit-tap-highlight-color:transparent}
+button,a,input,label,select,[role=switch],.row,.tab{touch-action:manipulation}
 body{margin:0;background:var(--page);color:var(--fg);font-family:var(--font);overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased;transition:background-color .8s}
 button,input{font:inherit;color:inherit;border:0;background:none;padding:0}
 button{cursor:pointer}
@@ -922,6 +924,12 @@ function makeDial(host,cfg){
   const stop=e=>e.preventDefault();
   ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,stop,{passive:false}));
   document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+  /* toque duplo = zoom no iOS: bloqueia fora de botões e campos (que já usam touch-action) */
+  let lt=0;document.addEventListener('touchend',e=>{
+    const n=Date.now(),dt=n-lt;lt=n;
+    if(dt>0&&dt<350&&!(e.target.closest&&e.target.closest('button,input,select,textarea,a,label,[role=switch],.dial,.hdl')))e.preventDefault();
+  },{passive:false});
+  document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
   const fit=()=>{
     const st=document.querySelector('.stage');if(!st)return;
     const sa=window.navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
