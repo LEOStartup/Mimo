@@ -254,7 +254,9 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .md{text-align:right}
 .mmore{max-height:0;overflow:hidden;border-radius:0 0 16px 16px;transition:max-height .35s var(--ease)}
 .mi.open .mmore{max-height:60px}
-.mmore button{display:block;width:100%;padding:12px 14px;border-top:1px solid var(--glass-line);font-size:13.5px;font-weight:600;color:#ff9aa5;text-align:left}
+.mmore{display:flex}
+.mmore button{display:block;flex:1;width:auto;padding:12px 14px;border-top:1px solid var(--glass-line);font-size:13.5px;font-weight:600;color:#ff9aa5;text-align:left}
+.mmore .swp{color:#d8ceff;border-right:1px solid var(--glass-line)}
 .empty{padding:26px 18px;border-radius:18px;background:var(--glass);border:1px dashed rgba(255,255,255,.2);text-align:center;color:var(--fg-dim);font-size:13.5px;line-height:1.5}
 .empty svg{width:34px;height:34px;stroke:var(--lav);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
 .empty b{display:block;color:var(--fg);font-size:15px;margin-bottom:2px}
@@ -998,13 +1000,19 @@ function deleteFeed(id){
   D.feeds=D.feeds.filter(x=>x.id!==id);D.dueOverride=0;save();haptic('medium');renderAll();
   toast('Mamada excluída',()=>{D.feeds.push(f);save();haptic('light');renderAll();});
 }
+function swapSide(id){
+  const f=D.feeds.find(x=>x.id===id);if(!f)return;
+  const old=f.side;f.side=old==='L'?'R':'L';save();haptic('success');renderAll();
+  toast(`Corrigido: ${SIDE[f.side].toLowerCase()}`,()=>{f.side=old;save();haptic('light');renderAll();});
+}
 function muralHTML(list,o={}){
-  return list.slice().sort((a,b)=>b.start-a.start).map((f,i)=>`<div class="mi ${f.side}${f.id===o.newId?' new':''}" data-id="${f.id}" style="--i:${i}"><span class="mdot"></span><button class="mmain" aria-label="${SIDE[f.side]}, ${clock(f.start)}, ${fmtDur(f.dur)}"><div class="mt"><b>${clock(f.start)}</b><span>${SIDE[f.side]}</span></div><div class="md"><b>${fmtDur(f.dur)}</b><span ${o.ago?`data-ago="${f.start+f.dur*1000}"`:''}>${o.ago?ago(f.start+f.dur*1000):'até '+clock(f.start+f.dur*1000)}</span></div></button><div class="mmore"><button class="del">Excluir mamada</button></div></div>`).join('');
+  return list.slice().sort((a,b)=>b.start-a.start).map((f,i)=>`<div class="mi ${f.side}${f.id===o.newId?' new':''}" data-id="${f.id}" style="--i:${i}"><span class="mdot"></span><button class="mmain" aria-label="${SIDE[f.side]}, ${clock(f.start)}, ${fmtDur(f.dur)}"><div class="mt"><b>${clock(f.start)}</b><span>${SIDE[f.side]}</span></div><div class="md"><b>${fmtDur(f.dur)}</b><span ${o.ago?`data-ago="${f.start+f.dur*1000}"`:''}>${o.ago?ago(f.start+f.dur*1000):'até '+clock(f.start+f.dur*1000)}</span></div></button><div class="mmore"><button class="swp">${f.side==='L'?'Foi o direito':'Foi o esquerdo'}</button><button class="del">Excluir mamada</button></div></div>`).join('');
 }
 const EMPTY_I='<svg viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>';
 document.addEventListener('click',e=>{
   const mm=e.target.closest('.mmain');
   if(mm){const mi=mm.parentElement,was=mi.classList.contains('open');$$('.mi.open').forEach(x=>x.classList.remove('open'));if(!was)mi.classList.add('open');haptic('soft');return;}
+  const swp=e.target.closest('.swp');if(swp){swapSide(swp.closest('.mi').dataset.id);return;}
   const del=e.target.closest('.del');if(del){deleteFeed(del.closest('.mi').dataset.id);return;}
   if(e.target.closest('[data-act=demo]'))demoFlow();
 });
