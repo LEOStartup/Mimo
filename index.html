@@ -140,6 +140,11 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .nextpill.late{border-color:rgba(255,160,130,.55)}
 .nextpill.late .ni{animation:ping 1.6s ease-in-out infinite;background:rgba(255,160,130,.28)}
 @keyframes ping{50%{transform:scale(1.12)}}
+.modebtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px 0 12px;border-radius:19px;background:var(--glass);border:1px solid var(--glass-line);color:var(--fg);font-size:13px;font-weight:600;flex:none;transition:transform .35s var(--spring),background .3s,color .3s}
+.modebtn:active{transform:scale(.94)}
+.modebtn svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.modebtn .mi-c{display:none}.modebtn.man .mi-p{display:none}.modebtn.man .mi-c{display:block}
+.modebtn.man{background:#fff;color:var(--ink)}.modebtn.man svg{stroke:var(--ink)}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-line);margin-top:16px}
 .seg button{position:relative;z-index:1;height:36px;font-size:13.5px;font-weight:600;color:var(--fg-dim);transition:color .3s}
 .seg button.on{color:var(--ink)}
@@ -578,6 +583,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
         <section class="scr" id="s-home" aria-label="Hoje"><div class="pad">
           <header class="top rise" style="--d:0">
             <div><div class="date cap" id="today"></div><h1 id="hello">Bebê</h1></div>
+            <button class="modebtn" id="modeBtn" aria-label="Alternar cronômetro e manual"><svg class="mi-p" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16z"/><path d="M13.500 6.500l4 4"/></svg><svg class="mi-c" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/></svg><span id="modeLbl">Manual</span></button>
           </header>
           <button class="nextpill rise" id="nextpill" style="--d:1">
             <span class="ni"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></span>
@@ -585,7 +591,6 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
             <span class="nsd" id="npD"></span>
             <span class="nbar" id="npBar"></span>
           </button>
-          <div class="seg rise" id="modeSeg" data-i="0" style="--d:2"><i></i><button data-m="timer" class="on">Cronômetro</button><button data-m="manual">Manual</button></div>
           <div class="rise" style="--d:3"><div id="feedDial"></div></div>
           <div class="ctrlbox rise" style="--d:4">
             <div class="ctrls" id="ctrlT">
@@ -1150,13 +1155,13 @@ $('#mNow').addEventListener('click',()=>{meC=null;haptic('select',true);recomput
 function setMode(m){
   if(m===mode)return;
   mode=m;manSide=null;msC=null;meC=null;haptic('select');
-  $('#modeSeg').dataset.i=m==='manual'?1:0;$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('#modeBtn').classList.toggle('man',m==='manual');$('#modeLbl').textContent=m==='manual'?'Cronômetro':'Manual';
   $('#ctrlT').classList.toggle('off',m!=='timer');$('#ctrlM').classList.toggle('off',m!=='manual');
   fd.readonly(m==='timer');
   fd.sweep(m==='manual'?D.manual:Math.min(60,elapsedMs()/60000),550);
   renderSides();updateManualStart();renderCenter();
 }
-$('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);});
+$('#modeBtn').addEventListener('click',()=>setMode(mode==='manual'?'timer':'manual'));
 
 /* timer */
 function afterTimerChange(){
@@ -1492,7 +1497,7 @@ setInterval(()=>{
   if(++tickN%4===0){slowTick();updateFill();}
 },250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(D.timer.running)lockScreen(true);slowTick();}});
-document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.cbtn,.side,.row,.seg button,.tabbar button,.nextpill,.cell,.col,.labs button,.nav button,.link,.tgl'))haptic('soft',true);},{passive:true});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.cbtn,.side,.row,.seg button,.modebtn,.tabbar button,.nextpill,.cell,.col,.labs button,.nav button,.link,.tgl'))haptic('soft',true);},{passive:true});
 
 /* boot */
 mode='timer';
