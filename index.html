@@ -1759,6 +1759,7 @@ const activePack=()=>D.dia.packs.find(p=>p.id===D.dia.active&&!p.end)||null;
 function dGroups(){
   const g={};
   D.dia.packs.forEach(p=>{
+    if(p.gift)return;
     const k=gKey(p),o=g[k]=g[k]||{brand:p.brand,size:p.size,stores:{}};
     const sk=sKey(p.store),c=o.stores[sk];
     if(!c||p.bought>c.bought)o.stores[sk]={name:p.store||'Sem local',unit:pu(p),bought:p.bought,price:p.price,qty:p.qty};
@@ -1767,6 +1768,7 @@ function dGroups(){
   return g;
 }
 function isBest(p){
+  if(p.gift)return false;
   const o=dGroups()[gKey(p)];
   return !!o&&o.list.length>1&&sKey(o.list[0].name)===sKey(p.store);
 }
@@ -1798,7 +1800,7 @@ function renderDia(){
   renderDiaPacks();
 }
 function renderDiaPacks(){
-  {const a0=activePack(),n=D.dia.packs.length;$('#dSum').textContent=a0?`${dName(a0).replace(/&amp;/g,'&')} · restam ${Math.max(0,a0.qty-dSince(a0.start))} · ${brl(pu(a0))}/un`:n?`${n} pacote${n>1?'s':''} cadastrado${n>1?'s':''} · nenhum em uso`:'Cadastre o primeiro pacote';}
+  {const a0=activePack(),n=D.dia.packs.length;$('#dSum').textContent=a0?`${dName(a0).replace(/&amp;/g,'&')} · restam ${Math.max(0,a0.qty-dSince(a0.start))} · ${a0.gift?'presente':brl(pu(a0))+'/un'}`:n?`${n} pacote${n>1?'s':''} cadastrado${n>1?'s':''} · nenhum em uso`:'Cadastre o primeiro pacote';}
   const P=D.dia.packs.slice().sort((a,b)=>b.bought-a.bought),a=activePack(),pd=dPerDay();
   if(a){
     const used=dSince(a.start),rem=Math.max(0,a.qty-used),pct=clamp(used/a.qty*100,0,100);
@@ -1814,8 +1816,8 @@ function renderDiaPacks(){
     const dur=p.end&&p.start?Math.max(.1,(p.end-p.start)/DAYMS):0;
     return `<button class="pk" data-act="pack" data-id="${p.id}">
       <div class="dpk-t"><b>${dName(p)}</b>${isBest(p)?'<span class="bdg best">Mais barato</span>':''}${st}</div>
-      <div class="dpk-s">${p.qty} fraldas · ${brl(p.price)} · <b>${brl(pu(p))}</b>/fralda</div>
-      <div class="dpk-s">${p.store?escH(p.store)+' · ':''}comprado em ${ddmm(p.bought)}${dur?` · durou ${daysTxt(dur)} (${brl(p.price/dur)}/dia)`:''}</div></button>`;}).join(''):'<p class="note" style="margin:0 4px">Cadastre o primeiro pacote para acompanhar preço e duração.</p>';
+      <div class="dpk-s">${p.qty} fraldas · ${p.gift?'<b>Presente</b> (sem custo)':`${brl(p.price)} · <b>${brl(pu(p))}</b>/fralda`}</div>
+      <div class="dpk-s">${p.store?escH(p.store)+' · ':''}${p.gift?'ganho':'comprado'} em ${ddmm(p.bought)}${dur?` · durou ${daysTxt(dur)}${p.gift?'':` (${brl(p.price/dur)}/dia)`}`:''}</div></button>`;}).join(''):'<p class="note" style="margin:0 4px">Cadastre o primeiro pacote para acompanhar preço e duração.</p>';
   /* onde é mais barato */
   const G=Object.values(dGroups()),multi=G.filter(g=>g.list.length>1);
   $('#dBest').innerHTML=G.length?G.map(g=>{
@@ -1824,15 +1826,15 @@ function renderDiaPacks(){
       g.list.map((s,i)=>`<div class="dbr${i===0&&g.list.length>1?' top':''}"><span class="dn">${escH(s.name)}</span><span class="dv">${brl(s.unit)}<small>/un</small></span>${i===0?(g.list.length>1?'<span class="bdg best">Mais barato</span>':''):`<span class="bdg">+${Math.round((s.unit/best.unit-1)*100)}%</span>`}</div>`).join('')+
       (g.list.length<2?'<div class="dpk-s">Registre a compra em outro local para comparar.</div>':'')+'</div>';}).join(''):'<p class="note" style="margin:0 4px">Quando você cadastrar pacotes de lugares diferentes, o app mostra onde cada marca sai mais barata.</p>';
   /* custos */
-  const sum30=D.dia.packs.filter(p=>p.bought>=Date.now()-30*DAYMS).reduce((s,p)=>s+p.price,0);
-  const tp=D.dia.packs.reduce((s,p)=>s+p.price,0),tq=D.dia.packs.reduce((s,p)=>s+p.qty,0),avgU=tq?tp/tq:0;
+  const sum30=D.dia.packs.filter(p=>!p.gift&&p.bought>=Date.now()-30*DAYMS).reduce((s,p)=>s+p.price,0);
+  const BP=D.dia.packs.filter(p=>!p.gift),tp=BP.reduce((s,p)=>s+p.price,0),tq=BP.reduce((s,p)=>s+p.qty,0),avgU=tq?tp/tq:0,gq=D.dia.packs.filter(p=>p.gift).reduce((s,p)=>s+p.qty,0);
   const fin=D.dia.packs.filter(p=>p.end&&p.start),avgD=fin.length?fin.reduce((s,p)=>s+Math.max(.1,(p.end-p.start)/DAYMS),0)/fin.length:0;
   const perDay=dPerDay();
   $('#dCost').innerHTML=D.dia.packs.length?`<div class="rows" style="margin-top:0">
     <div class="row"><span class="t">Gasto em 30 dias</span><span class="v">${brl(sum30)}</span></div>
     <div class="row"><span class="t">Preço médio por fralda</span><span class="v">${brl(avgU)}</span></div>
     <div class="row"><span class="t">Custo por dia (estimado)</span><span class="v">${perDay?brl(perDay*avgU):'—'}</span></div>
-    <div class="row"><span class="t">Duração média do pacote</span><span class="v">${avgD?daysTxt(avgD):'—'}</span></div></div>`:'<p class="note" style="margin:0 4px">Os custos aparecem depois do primeiro pacote.</p>';
+    <div class="row"><span class="t">Duração média do pacote</span><span class="v">${avgD?daysTxt(avgD):'—'}</span></div>${gq?`<div class="row"><span class="t">Fraldas ganhas</span><span class="v">${gq}</span></div>`:''}</div>`:'<p class="note" style="margin:0 4px">Os custos aparecem depois do primeiro pacote.</p>';
 }
 ENTER.dia=renderDia;
 function setMore(on,silent){
@@ -1874,7 +1876,7 @@ function startPack(p){
 function packSheet(id){
   const p=D.dia.packs.find(x=>x.id===id);if(!p)return;
   const act=p.id===D.dia.active&&!p.end;
-  openSheet(`<h3>${dName(p)}</h3><p>${p.qty} fraldas · ${brl(p.price)} · ${brl(pu(p))} por fralda${p.store?' · '+escH(p.store):''}</p>
+  openSheet(`<h3>${dName(p)}</h3><p>${p.qty} fraldas · ${p.gift?'presente':brl(p.price)+' · '+brl(pu(p))+' por fralda'}${p.store?' · '+escH(p.store):''}</p>
     <div class="rows" style="margin:0 0 6px">
     ${p.end?'':act?'<button class="row" id="pkEnd"><span class="t">Marcar como acabou</span></button>':'<button class="row" id="pkUse"><span class="t">Começar a usar</span></button>'}
     <button class="row" id="pkEdit"><span class="t">Editar</span></button></div>
@@ -1887,7 +1889,8 @@ function packSheet(id){
     $('#pkNo',c).onclick=closeSheet;});
 }
 function packForm(edit){
-  const p=edit||{brand:'',size:'M',qty:'',price:'',store:''};
+  const p=edit||{brand:'',size:'M',qty:'',price:'',store:'',gift:false};
+  let gift=!!p.gift;
   const brands=[...new Set(D.dia.packs.map(x=>x.brand))],stores=[...new Set(D.dia.packs.map(x=>x.store).filter(Boolean))];
   let size=p.size;
   openSheet(`<h3>${edit?'Editar pacote':'Novo pacote'}</h3>
@@ -1895,18 +1898,21 @@ function packForm(edit){
       <label class="row"><span class="t">Marca</span><input id="fBrand" list="dBrands" placeholder="Ex.: Pampers" value="${escH(p.brand)}"></label>
       <div class="szs" id="fSizes">${SIZES.map(s=>`<button type="button" data-s="${s}" class="${s===size?'sel':''}">${s}</button>`).join('')}</div>
       <label class="row"><span class="t">Fraldas no pacote</span><input id="fQty" inputmode="numeric" placeholder="Ex.: 90" value="${p.qty}"></label>
-      <label class="row"><span class="t">Preço do pacote</span><input id="fPrice" inputmode="decimal" placeholder="R$ 0,00" value="${p.price?String(p.price).replace('.',','):''}"></label>
-      <label class="row"><span class="t">Local da compra</span><input id="fStore" list="dStores" placeholder="Ex.: Atacadão" value="${escH(p.store||'')}"></label>
+      <button type="button" class="row" id="fGift" role="switch" aria-checked="${gift}"><span class="t">Ganhei (presente)</span><span class="sw"></span></button>
+      <label class="row" id="fPriceRow"><span class="t">Preço do pacote</span><input id="fPrice" inputmode="decimal" placeholder="R$ 0,00" value="${p.price?String(p.price).replace('.',','):''}"></label>
+      <label class="row"><span class="t" id="fStoreL">Local da compra</span><input id="fStore" list="dStores" placeholder="Ex.: Atacadão" value="${escH(p.store||'')}"></label>
       ${edit?'':'<button type="button" class="row" id="fUse" role="switch" aria-checked="true"><span class="t">Já estou usando este pacote</span><span class="sw"></span></button>'}
     </div>
     <datalist id="dBrands">${brands.map(b=>`<option value="${escH(b)}">`).join('')}</datalist><datalist id="dStores">${stores.map(b=>`<option value="${escH(b)}">`).join('')}</datalist>
     <div class="dprev" id="fPrev"></div>
     <button class="btn" id="fOk"><span class="lbl">${edit?'Salvar':'Adicionar pacote'}</span></button><button class="link" id="fNo">Cancelar</button>`,c=>{
     const g=id=>$('#'+id,c),num=v=>parseFloat(String(v).replace(/\./g,'').replace(',','.'))||0;
-    const val=()=>({brand:g('fBrand').value.trim()||'Sem marca',size,qty:Math.round(num(g('fQty').value)),price:Math.round(num(g('fPrice').value)*100)/100,store:g('fStore').value.trim()});
+    const val=()=>({brand:g('fBrand').value.trim()||'Sem marca',size,qty:Math.round(num(g('fQty').value)),price:gift?0:Math.round(num(g('fPrice').value)*100)/100,store:g('fStore').value.trim(),gift});
     const prev=()=>{
       const v=val(),el=g('fPrev');
-      if(v.qty<1||v.price<=0){el.innerHTML='';return;}
+      if(v.qty<1){el.innerHTML='';return;}
+      if(gift){el.innerHTML='<b>Presente</b> · não entra na comparação de preços';return;}
+      if(v.price<=0){el.innerHTML='';return;}
       const u=v.price/v.qty,o=dGroups()[gKey(v)];let cmp='';
       if(o){const others=o.list.filter(s=>sKey(s.name)!==sKey(v.store));
         if(others.length){const b=others[0],r=u/b.unit-1;
@@ -1915,11 +1921,13 @@ function packForm(edit){
     };
     ['fBrand','fQty','fPrice','fStore'].forEach(id=>g(id).addEventListener('input',prev));
     g('fSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;haptic('select');$$('#fSizes button',c).forEach(x=>x.classList.toggle('sel',x===b));prev();});
+    const syncGift=()=>{g('fGift').setAttribute('aria-checked',gift);g('fPriceRow').style.display=gift?'none':'';g('fStoreL').textContent=gift?'Quem deu (opcional)':'Local da compra';};
+    g('fGift').onclick=()=>{gift=!gift;haptic('select');syncGift();prev();};syncGift();
     const sw=g('fUse');if(sw)sw.onclick=()=>{haptic('select');sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')!=='true');};
     prev();
     g('fNo').onclick=closeSheet;
     g('fOk').onclick=()=>{
-      const v=val();if(v.qty<1||v.price<=0){haptic('medium');toast('Informe a quantidade e o preço do pacote');return;}
+      const v=val();if(v.qty<1||(!v.gift&&v.price<=0)){haptic('medium');toast(v.gift?'Informe a quantidade de fraldas':'Informe a quantidade e o preço do pacote');return;}
       closeSheet();
       if(edit){Object.assign(edit,v);}
       else{const n=Object.assign({id:uid(),bought:Date.now(),start:0,end:0},v);D.dia.packs.push(n);if(sw&&sw.getAttribute('aria-checked')==='true')startPack(n);}
