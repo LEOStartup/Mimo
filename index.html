@@ -476,6 +476,13 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .dprev{min-height:20px;margin:0 2px 12px;font-size:13px;line-height:1.5;color:var(--fg-dim)}.dprev b{color:var(--fg);font-size:15px}
 .dprev .ok{color:#8ff0cc;font-weight:700}.dprev .no{color:#ffb3a0;font-weight:700}
 .sheet-card .row input{text-align:right}
+.dpill{display:flex;align-items:center;gap:8px;margin-top:10px}
+.dp-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-line);text-align:left}
+.dp-main .ni{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.dp-main svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dp-main .nt{flex:1;min-width:0}.dp-main b{display:block;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.dp-main .nt span{font-size:12px;color:var(--fg-dim)}
+.dp-add{height:50px;padding:0 18px;border-radius:18px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;flex:none}
+.dp-add:active{transform:scale(.96)}
 </style>
 
 <div class="stage">
@@ -532,6 +539,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
             <span class="nsd" id="npD"></span>
             <span class="nbar" id="npBar"></span>
           </button>
+          <div class="dpill rise" style="--d:1"><button class="dp-main" id="dpMain"><span class="ni"><svg viewBox="0 0 24 24"><path d="M4 6h16v5c0 4.500-3 7-8 7s-8-2.500-8-7z"/><path d="M4 9.500h16"/></svg></span><span class="nt"><b id="dpA">Fralda</b><span id="dpB"></span></span></button><button class="dp-add" id="dpAdd">Trocou</button></div>
           <div class="seg rise" id="modeSeg" data-i="0" style="--d:2"><i></i><button data-m="timer" class="on">Cronômetro</button><button data-m="manual">Manual</button></div>
           <div class="rise" style="--d:3"><div id="feedDial"></div></div>
           <div class="ctrlbox rise" style="--d:4">
@@ -1910,6 +1918,19 @@ $('#setCsvD').addEventListener('click',()=>{
   D.dia.packs.forEach(p=>rows.push([q(p.brand),p.size,p.qty,String(p.price).replace('.',','),String(Math.round(pu(p)*100)/100).replace('.',','),q(p.store||''),new Date(p.bought).toLocaleDateString('pt-BR'),p.start?new Date(p.start).toLocaleDateString('pt-BR'):'',p.end?new Date(p.end).toLocaleDateString('pt-BR'):''].join(';')));
   download('mimo-fraldas.csv','text/csv;charset=utf-8','﻿'+rows.join('\n'));haptic('success');toast('Arquivo CSV criado');
 });
+
+/* ---- atalho na tela Hoje ---- */
+function renderDiaPill(){
+  const L=dLogs(),last=L[L.length-1];
+  $('#dpA').textContent=last?'Fralda '+ago(last.t):'Fralda';
+  $('#dpB').textContent=last?`${clock(last.t)} · ${DKIND[last.k]||''} · ${dSince(dStart(Date.now()))} hoje`:'Nenhuma troca registrada';
+}
+const _eh=ENTER.home;ENTER.home=()=>{_eh();renderDiaPill();};
+const _rd=renderDia;renderDia=function(){_rd();renderDiaPill();};
+$('#dpMain').addEventListener('click',()=>{haptic('select');go('dia');});
+$('#dpAdd').addEventListener('click',()=>{logChange(Date.now());});
+setInterval(()=>{if(cur==='home')renderDiaPill();},30000);
+renderDiaPill();
 
 })();
 
