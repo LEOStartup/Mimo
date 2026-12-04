@@ -487,6 +487,8 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .dprev{min-height:20px;margin:0 2px 12px;font-size:13px;line-height:1.5;color:var(--fg-dim)}.dprev b{color:var(--fg);font-size:15px}
 .dprev .ok{color:#8ff0cc;font-weight:700}.dprev .no{color:#ffb3a0;font-weight:700}
 .sheet-card .row input{text-align:right}
+.vcard{padding:14px 16px 12px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-line)}
+.vt{font-size:14px;font-weight:600}
 .dtoggle{display:flex;align-items:center;gap:12px;width:100%;margin-top:26px;padding:12px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-line);text-align:left}
 .dt-i{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
 .dtoggle svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -652,6 +654,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
             <button class="row" id="alIv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span class="t">Intervalo</span><span class="v" id="alIvV"></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" id="alPerm" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 3v3M5 12H2m20 0h-3M6.300 6.300 4.200 4.200m15.600 0-2.100 2.100"/><circle cx="12" cy="13" r="4"/></svg><span class="t">Permitir notificações</span><span class="v">Ativar</span></button>
           </div>
+          <div class="vcard rise" style="--d:3;margin-top:12px"><div class="vt">Volume do alarme</div><div class="plvol" style="margin:6px 0 0"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><input type="range" id="alVol" min="0.05" max="1" step="0.01" aria-label="Volume do alarme"><span id="alVolV"></span></div></div>
           <div class="two rise" style="--d:3">
             <button class="btn ghost sm" id="alSnooze">Adiar 10 min</button>
             <button class="btn ghost sm" id="alTest">Testar alarme</button>
@@ -738,7 +741,7 @@ const framed=()=>innerWidth>520;
 
 /* ================= storage ================= */
 const KEY='mimo.v1';
-const defaults=()=>({baby:'',interval:180,alarmOn:true,sound:true,haptics:true,onboarded:false,feeds:[],timer:{running:false,startedAt:0,acc:0,t0:0,side:null},dueOverride:0,firedFor:0,manual:10,gender:'',pl:{id:'brahms',loop:true,vol:.7,timer:0,mine:[]},dia:{log:[],packs:[],kind:'x',active:''}});
+const defaults=()=>({baby:'',interval:180,alarmOn:true,sound:true,haptics:true,onboarded:false,feeds:[],timer:{running:false,startedAt:0,acc:0,t0:0,side:null},dueOverride:0,firedFor:0,manual:10,alarmVol:.8,gender:'',pl:{id:'brahms',loop:true,vol:.7,timer:0,mine:[]},dia:{log:[],packs:[],kind:'x',active:''}});
 function load(){
   try{const j=JSON.parse(localStorage.getItem(KEY)||'null');
     if(j&&typeof j==='object'){const d=Object.assign(defaults(),j);d.timer=Object.assign(defaults().timer,j.timer||{});if(!Array.isArray(d.feeds))d.feeds=[];d.pl=Object.assign(defaults().pl,j.pl||{});if(!Array.isArray(d.pl.mine))d.pl.mine=[];d.dia=Object.assign(defaults().dia,j.dia||{});if(!Array.isArray(d.dia.log))d.dia.log=[];if(!Array.isArray(d.dia.packs))d.dia.packs=[];return d;}
@@ -1332,11 +1335,11 @@ function fire(n,test){
   if(ringing)return;ringing=true;try{plPause();}catch(e){}
   if(!test){D.firedFor=n.due;save();}
   $('#ringSub').textContent=`${SIDE[n.side]} é a vez${D.baby?' · '+D.baby:''}`;
-  $('#ring').classList.add('on');haptic('alarm');
-  ringTimer=setInterval(()=>haptic('alarm'),3200);ringStop=setTimeout(()=>clearInterval(ringTimer),90000);
+  $('#ring').classList.add('on');haptic('alarm',true);alarmChime();
+  ringTimer=setInterval(()=>{haptic('alarm',true);alarmChime();},3200);ringStop=setTimeout(()=>clearInterval(ringTimer),90000);
   if(document.hidden)notify(n);
 }
-function stopRing(){ringing=false;clearInterval(ringTimer);clearTimeout(ringStop);$('#ring').classList.remove('on');}
+function stopRing(){stopAlarmSound();ringing=false;clearInterval(ringTimer);clearTimeout(ringStop);$('#ring').classList.remove('on');}
 $('#ringOff').addEventListener('click',()=>{stopRing();haptic('light');});
 $('#ringSnooze').addEventListener('click',()=>{stopRing();if(!snooze()){}});
 $('#ringStart').addEventListener('click',async()=>{
@@ -1984,6 +1987,47 @@ $('#dpMain').addEventListener('click',()=>{haptic('select');go('dia');});
 $('#dpAdd').addEventListener('click',()=>{logChange(Date.now());});
 setInterval(()=>{if(cur==='home')renderDiaPill();},30000);
 renderDiaPill();
+
+/* ================= Volume do alarme ================= */
+let alWav='',alWavG=-1,alEl=null,alUnlocked=false;
+const alGain=()=>Math.pow(clamp(D.alarmVol??.8,.05,1),1.6);
+function buildChime(g){
+  const sr=22050,n=Math.floor(sr*3),f32=new Float32Array(n),notes=[659.25,783.99,1046.5];
+  [0,1.4].forEach(base=>notes.forEach((f,k)=>{
+    const i0=Math.floor((base+k*.2)*sr);
+    for(let i=i0;i<n;i++){const t=(i-i0)/sr;if(t>1.3)break;const env=Math.min(1,t/.006)*Math.exp(-t*3.4);
+      f32[i]+=(Math.sin(2*Math.PI*f*t)+.3*Math.sin(4*Math.PI*f*t)+.1*Math.sin(6*Math.PI*f*t))*env;}
+  }));
+  let pk=0;for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(f32[i]));const sc=pk?.92*g/pk:0;
+  const buf=new ArrayBuffer(44+n*2),dv=new DataView(buf),W=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
+  W(0,'RIFF');dv.setUint32(4,36+n*2,true);W(8,'WAVE');W(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);W(36,'data');dv.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)dv.setInt16(44+i*2,Math.max(-32768,Math.min(32767,Math.round(f32[i]*sc*32767))),true);
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+}
+function alSync(){
+  const g=alGain();
+  if(alWavG!==g){if(alWav)URL.revokeObjectURL(alWav);alWav=buildChime(g);alWavG=g;if(alEl){const was=!alEl.paused;alEl.src=alWav;if(was)alEl.play().catch(()=>{});}}
+  if(!alEl){alEl=new Audio();alEl.preload='auto';alEl.src=alWav;}
+}
+function webChime(g){
+  if(!actx())return;const m=master;try{const bus=ac.createGain();bus.gain.value=g;bus.connect(m);master=bus;const t=ac.currentTime+.02;
+    [0,1.4].forEach(b=>[659.25,783.99,1046.5].forEach((f,k)=>{tone(t+b+k*.2,{f,a:.006,d:1.2,v:.5});tone(t+b+k*.2,{f:f*2,a:.006,d:.8,v:.15});}));}finally{master=m;}
+}
+function alarmChime(){
+  alSync();alEl.muted=false;try{alEl.currentTime=0;}catch(e){}
+  const pr=alEl.play();if(pr&&pr.catch)pr.catch(()=>webChime(alGain()));
+}
+function stopAlarmSound(){try{if(alEl){alEl.pause();alEl.currentTime=0;}}catch(e){}}
+['pointerdown','touchend'].forEach(ev=>addEventListener(ev,()=>{
+  if(alUnlocked)return;alUnlocked=true;alSync();alEl.muted=true;
+  const p=alEl.play();if(p&&p.then)p.then(()=>{alEl.pause();alEl.muted=false;alEl.currentTime=0;}).catch(()=>{alUnlocked=false;alEl.muted=false;});
+},{passive:true}));
+const alVol=$('#alVol'),alVolV=$('#alVolV');
+function alShow(){alVol.value=D.alarmVol??.8;alVolV.textContent=Math.round((D.alarmVol??.8)*100)+'%';}
+alVol.addEventListener('input',()=>{D.alarmVol=+alVol.value;save();alVolV.textContent=Math.round(D.alarmVol*100)+'%';});
+alVol.addEventListener('change',()=>{haptic('select',true);alarmChime();setTimeout(stopAlarmSound,2400);});
+const _ea=ENTER.alarm;ENTER.alarm=()=>{if(_ea)_ea();alShow();};
+alShow();
 
 })();
 
