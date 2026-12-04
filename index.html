@@ -367,6 +367,10 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 
 .mnote{display:none;margin:12px 6px 0;text-align:center;font-size:12px;line-height:1.45;color:var(--fg-dim)}
 .mnote.on{display:block}
+/* registro manual com cronômetro */
+.mstep{display:flex;align-items:center;justify-content:center;gap:10px}
+.mstep-b{width:52px;height:34px;border-radius:17px;background:var(--glass);border:1px solid var(--glass-line);font-size:14px;font-weight:600;color:var(--fg)}
+#bSave.hide,#bDone.hide{display:none}
 /* gênero */
 .gsel{display:flex;gap:10px;margin-top:16px}
 .gsel button{flex:1;height:50px;border-radius:16px;background:var(--glass);border:1.5px solid var(--glass-line);font-size:15px;font-weight:600;color:var(--fg-dim);transition:all .3s var(--spring)}
@@ -501,9 +505,10 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
               <button class="cbtn stop hide" id="bStop" aria-label="Parar e salvar"><svg viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="2.500"/></svg></button>
             </div>
             <div class="mbar off" id="ctrlM">
-              <label class="tchip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span id="mStart">Começou às --:--</span><input type="time" id="mTime" aria-label="Horário de início"></label>
+              <div class="mstep"><button class="mstep-b" id="mMinus" aria-label="Começou 5 minutos antes">−5</button><span class="tchip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span id="mStart">Começou às --:--</span></span><button class="mstep-b" id="mPlus" aria-label="Começou 5 minutos depois">+5</button></div>
               <button class="btn" id="bSave"><span class="lbl">Registrar mamada</span></button>
-              <p class="mnote" id="mNote">O cronômetro continua rodando. Ajuste o horário e a duração da mamada que ficou para trás.</p>
+              <button class="btn" id="bDone"><span class="lbl">Terminou</span></button>
+              <p class="mnote" id="mNote">O cronômetro continua rodando. Ajuste quando a mamada começou e toque em <b>Terminou</b>: a duração é calculada sozinha.</p>
             </div>
           </div>
           <div class="sidecard rise" style="--d:5">
@@ -909,6 +914,7 @@ const hmsStr=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(
 function renderCenter(){
   const sl=SIDE[curSide()];
   if(mode==='timer'){const e=elapsedMs();fd.center(D.timer.running?'Mamando':e>0?'Pausado':'Pronto',hmsStr(e),sl,e>=3600000);}
+  else if(manWhileTimer()){const t=manualStart??(Date.now()-D.manual*60000),m=Math.max(1,Math.min(60,Math.round((Date.now()-t)/60000)));fd.set(m);fd.center('Duração',`${m}<small>min</small>`,sl,false);}
   else fd.center('Duração',`${D.manual}<small>min</small>`,sl,false);
 }
 function applySideColors(){
@@ -957,25 +963,43 @@ function renderHome(newId){
   renderNext();renderSides();renderMural(newId);updateManualStart();
 }
 ENTER.home=()=>{renderHome();};
+function syncManualBtns(){
+  const w=manWhileTimer();
+  $('#mNote').classList.toggle('on',w);
+  $('#bSave').classList.toggle('hide',w);
+  $('#bDone').classList.toggle('hide',!w);
+}
 function updateManualStart(){
-  const nt=$('#mNote');if(nt)nt.classList.toggle('on',manWhileTimer());
+  syncManualBtns();
   const t=manualStart??(Date.now()-D.manual*60000);
   $('#mStart').textContent=`Começou às ${clock(t)}`;
-  const inp=$('#mTime');if(document.activeElement!==inp)inp.value=clock(t);
 }
-$('#mTime').addEventListener('change',e=>{
-  const[h,m]=e.target.value.split(':').map(Number);if(isNaN(h))return;
-  const t=new Date();t.setHours(h,m,0,0);if(t.getTime()>Date.now())t.setDate(t.getDate()-1);
-  manualStart=t.getTime();haptic('select');updateManualStart();
+function nudgeStart(d){
+  const now=Date.now(),base=manualStart??(now-D.manual*60000);
+  let t=base+d*60000;
+  if(t>now)t=now;
+  if(t<now-240*60000)t=now-240*60000;
+  manualStart=t;haptic('select',true);updateManualStart();renderCenter();
+}
+$('#mMinus').addEventListener('click',()=>nudgeStart(-5));
+$('#mPlus').addEventListener('click',()=>nudgeStart(5));
+$('#bDone').addEventListener('click',async()=>{
+  const start=manualStart??(Date.now()-D.manual*60000),e=Date.now()-start;
+  if(e<60000){haptic('medium');toast('Ajuste o horário de início antes de terminar');return;}
+  haptic('heavy');
+  const f=addFeed(start,Math.round(e/1000),curSide());
+  manualStart=null;manSide=null;D.manual=Math.max(1,Math.min(60,Math.round(e/60000)));save();
+  await commit(f,$('#feedDial'));
+  setMode('timer');
 });
 function setMode(m){
   if(m===mode)return;
-  mode=m;manSide=null;haptic('select');
+  mode=m;manSide=null;manualStart=null;haptic('select');
   $('#modeSeg').dataset.i=m==='manual'?1:0;$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   $('#ctrlT').classList.toggle('off',m!=='timer');$('#ctrlM').classList.toggle('off',m!=='manual');
-  fd.readonly(m==='timer');
+  fd.readonly(m==='timer'||manWhileTimer());
   fd.sweep(m==='manual'?D.manual:Math.min(60,elapsedMs()/60000),550);
-  renderSides();updateManualStart();
+  renderSides();updateManualStart();renderCenter();
 }
 $('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);});
 
@@ -984,7 +1008,7 @@ function afterTimerChange(){
   const run=D.timer.running,act=timerActive();
   $('#ctrlT').classList.toggle('running',run);
   $('#bStop').classList.toggle('hide',!act);$('#bDiscard').classList.toggle('hide',!act);
-  fd.cls('run',run);renderSides();renderNext();lockScreen(run);updateManualStart();
+  fd.cls('run',run);renderSides();renderNext();lockScreen(run);updateManualStart();renderCenter();
   if(mode==='timer')fd.set(Math.min(60,elapsedMs()/60000));
 }
 function startTimer(){
@@ -1306,7 +1330,7 @@ let tickN=0;
 setInterval(()=>{
   if(D.timer.running){
     const e=elapsedMs();
-    if(mode==='timer'){fd.set(Math.min(60,e/60000));renderCenter();}
+    if(mode==='timer'){fd.set(Math.min(60,e/60000));renderCenter();}else if(manWhileTimer())renderCenter();
     const m=Math.floor(e/60000);if(lastMin>=0&&m>lastMin&&m>0)haptic('light',true);lastMin=m;
   }
   if(++tickN%4===0)slowTick();
