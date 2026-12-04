@@ -113,13 +113,13 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .bigin:focus{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.12)}
 
 /* ---------- tab bar ---------- */
-.tabbar{position:absolute;z-index:20;left:14px;right:14px;bottom:calc(var(--bot) - 6px);height:64px;border-radius:26px;background:rgba(26,17,62,.66);border:1px solid var(--glass-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(5,1fr);padding:5px;transform:translateY(130px);opacity:0;transition:transform .7s var(--ease),opacity .5s;pointer-events:none}
+.tabbar{position:absolute;z-index:20;left:14px;right:14px;bottom:calc(var(--bot) - 6px);height:64px;border-radius:26px;background:rgba(26,17,62,.66);border:1px solid var(--glass-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(6,1fr);padding:5px;transform:translateY(130px);opacity:0;transition:transform .7s var(--ease),opacity .5s;pointer-events:none}
 .app.tabs .tabbar{transform:none;opacity:1;pointer-events:auto}
-.tabbar button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--fg-dim);transition:color .3s}
+.tabbar button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;color:var(--fg-dim);transition:color .3s}
 .tabbar button.on{color:#fff}
 .tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--spring)}
 .tabbar button.on svg{transform:translateY(-1px) scale(1.12)}
-.tbind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5);border-radius:21px;background:rgba(255,255,255,.15);transition:transform .5s var(--spring)}
+.tbind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/6);border-radius:21px;background:rgba(255,255,255,.15);transition:transform .5s var(--spring)}
 
 /* ---------- header / next pill / segmented ---------- */
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -444,6 +444,40 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 @media (prefers-reduced-motion:reduce){.plc.run .eq i,.pdial.on .porb{animation:none}}
 </style>
 
+<style>
+/* ---- fraldas ---- */
+.dhero{margin-top:16px;padding:20px 18px;border-radius:24px;text-align:center;background:linear-gradient(160deg,rgba(124,102,230,.35),rgba(255,143,107,.18));border:1px solid var(--glass-line)}
+.dh-s{font-size:12.5px;color:var(--fg-dim);font-weight:500}
+.dh-b{font-size:44px;font-weight:300;letter-spacing:-.03em;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.dh-b small{font-size:16px;font-weight:500;color:var(--fg-dim);margin:0 3px 0 2px}
+.dkind{width:100%;margin-top:14px}.dkind button{flex:1;padding:9px 6px;font-size:13px}
+#s-dia .link{margin-top:2px}
+.dlog{display:flex;flex-direction:column;gap:8px}
+.dli{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-line);font-size:14px}
+.dli b{font-variant-numeric:tabular-nums;font-size:15px}.dli span{flex:1;color:var(--fg-dim)}
+.dli button{width:30px;height:30px;border-radius:15px;font-size:20px;line-height:1;color:var(--fg-dim)}
+.dlist{display:flex;flex-direction:column;gap:10px}
+.pk,.dpk{display:block;width:100%;text-align:left;padding:14px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-line)}
+.dpk-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.dpk-t b{flex:1;min-width:0;font-size:15px}
+.dpk-s{font-size:12.5px;color:var(--fg-dim);line-height:1.5}.dpk-s b{color:var(--fg)}
+.dpk-n{font-size:30px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.dpk-n small{font-size:13px;color:var(--fg-dim);font-weight:500}
+.bdg{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;font-size:11px;font-weight:700;background:rgba(255,255,255,.1);color:var(--fg-dim);white-space:nowrap}
+.bdg.on{background:rgba(185,168,255,.25);color:#d8ceff}
+.bdg.best{background:rgba(120,235,190,.2);color:#8ff0cc}
+.pbar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin:10px 0 8px;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#b9a8ff,#ffb48f);transition:width .6s var(--ease)}
+.dbest{margin-top:10px}.dbest:first-child{margin-top:0}
+.dbr{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--glass-line);font-size:14px}
+.dbr .dn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbr .dv{font-weight:700;font-variant-numeric:tabular-nums}.dbr .dv small{font-size:11px;color:var(--fg-dim);font-weight:500}
+.dbr.top .dv{color:#8ff0cc}
+.szs{display:flex;gap:6px}.szs button{flex:1;height:40px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-line);font-size:13px;font-weight:700;color:var(--fg-dim)}
+.szs button.sel{background:#fff;color:var(--ink)}
+.dprev{min-height:20px;margin:0 2px 12px;font-size:13px;line-height:1.5;color:var(--fg-dim)}.dprev b{color:var(--fg);font-size:15px}
+.dprev .ok{color:#8ff0cc;font-weight:700}.dprev .no{color:#ffb3a0;font-weight:700}
+.sheet-card .row input{text-align:right}
+</style>
+
 <div class="stage">
   <div class="wrap" id="wrap">
     <div class="device" id="device">
@@ -614,14 +648,30 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
           <div class="rows rise" style="--d:3">
             <button class="row" id="setDemo"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="t">Carregar dados de exemplo</span></button>
             <button class="row" id="setCsv"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="t">Exportar CSV</span></button>
+            <button class="row" id="setCsvD"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="t">Exportar fraldas (CSV)</span></button>
             <button class="row" id="setClear"><svg viewBox="0 0 24 24" style="stroke:#ff8f9a"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><span class="t danger">Apagar todos os registros</span></button>
           </div>
           <p class="note rise" style="--d:4">Os dados ficam só neste aparelho (armazenamento local do navegador). Mimo v1.0</p>
         </div></section>
 
+        <section class="scr" id="s-dia" aria-label="Fraldas"><div class="pad">
+          <h1 class="rise" style="--d:0">Fraldas</h1>
+          <div class="dhero rise" id="dHero" style="--d:1"></div>
+          <div class="seg3 dkind rise" id="dKind" style="--d:2"><button data-k="x">Xixi</button><button data-k="c">Cocô</button><button data-k="xc">Os dois</button></div>
+          <button class="btn rise" id="dAdd" style="--d:3;margin-top:14px"><span class="lbl">Trocou a fralda</span></button>
+          <button class="link rise" id="dOther" style="--d:3">Registrar em outro horário</button>
+          <div class="tiles rise" id="dTiles" style="--d:4"></div>
+          <div class="muralhead"><h2>Trocas de hoje</h2></div><div id="dLog"></div>
+          <div class="muralhead"><h2>Pacote em uso</h2></div><div id="dPack"></div>
+          <div class="muralhead"><h2>Pacotes</h2><button class="chip" id="dNew" style="padding:0 14px">+ Pacote</button></div><div id="dPacks" class="dlist"></div>
+          <div class="muralhead"><h2>Onde sai mais barato</h2></div><div id="dBest"></div>
+          <div class="muralhead"><h2>Custos</h2></div><div id="dCost"></div>
+        </div></section>
+
         <nav class="tabbar" id="tabbar" aria-label="Navegação"><i class="tbind" id="tbind"></i>
           <button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M12 3.500c3.200 4 5.500 6.800 5.500 10a5.500 5.500 0 0 1-11 0c0-3.200 2.300-6 5.500-10z"/></svg>Hoje</button>
           <button data-t="hist"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Histórico</button>
+          <button data-t="dia"><svg viewBox="0 0 24 24"><path d="M4 6h16v5c0 4.500-3 7-8 7s-8-2.500-8-7z"/><path d="M4 9.500h16"/></svg>Fraldas</button>
           <button data-t="sons" id="tbSons"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>Sons<i class="live"></i></button>
           <button data-t="alarm"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>Alarme</button>
           <button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ajustes</button>
@@ -658,10 +708,10 @@ const framed=()=>innerWidth>520;
 
 /* ================= storage ================= */
 const KEY='mimo.v1';
-const defaults=()=>({baby:'',interval:180,alarmOn:true,sound:true,haptics:true,onboarded:false,feeds:[],timer:{running:false,startedAt:0,acc:0,t0:0,side:null},dueOverride:0,firedFor:0,manual:10,gender:'',pl:{id:'brahms',loop:true,vol:.7,timer:0,mine:[]}});
+const defaults=()=>({baby:'',interval:180,alarmOn:true,sound:true,haptics:true,onboarded:false,feeds:[],timer:{running:false,startedAt:0,acc:0,t0:0,side:null},dueOverride:0,firedFor:0,manual:10,gender:'',pl:{id:'brahms',loop:true,vol:.7,timer:0,mine:[]},dia:{log:[],packs:[],kind:'x',active:''}});
 function load(){
   try{const j=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(j&&typeof j==='object'){const d=Object.assign(defaults(),j);d.timer=Object.assign(defaults().timer,j.timer||{});if(!Array.isArray(d.feeds))d.feeds=[];d.pl=Object.assign(defaults().pl,j.pl||{});if(!Array.isArray(d.pl.mine))d.pl.mine=[];return d;}
+    if(j&&typeof j==='object'){const d=Object.assign(defaults(),j);d.timer=Object.assign(defaults().timer,j.timer||{});if(!Array.isArray(d.feeds))d.feeds=[];d.pl=Object.assign(defaults().pl,j.pl||{});if(!Array.isArray(d.pl.mine))d.pl.mine=[];d.dia=Object.assign(defaults().dia,j.dia||{});if(!Array.isArray(d.dia.log))d.dia.log=[];if(!Array.isArray(d.dia.packs))d.dia.packs=[];return d;}
   }catch(e){}
   return defaults();
 }
@@ -843,7 +893,7 @@ function fit(){
 }
 addEventListener('resize',fit);fit();
 function setBg(m){app.dataset.bg=m;if(!framed()){const bc=m==='light'?'#f5f2ee':'#2f1e63';document.body.style.backgroundColor=bc;document.documentElement.style.backgroundColor=bc;}}
-const MAIN=['home','hist','sons','alarm','set'];
+const MAIN=['home','hist','dia','sons','alarm','set'];
 let cur=null,gen=0;const ENTER={};
 async function go(id,fast){
   const my=++gen,prev=cur?$('#s-'+cur):null,next=$('#s-'+id);
@@ -1660,6 +1710,206 @@ $('#mpPrev').addEventListener('click',()=>plStep(-1));
 $('#mpNext').addEventListener('click',()=>plStep(1));
 ['#mpOpen','#mpOpen2'].forEach(q=>$(q).addEventListener('click',()=>{haptic('select',true);go('sons',true);}));
 plUI();
+
+
+/* ================= Fraldas ================= */
+const DAYMS=864e5,SIZES=['RN','P','M','G','XG','XXG'],DKIND={x:'Xixi',c:'Cocô',xc:'Xixi e cocô'};
+const brl=n=>'R$ '+(Math.round(n*100)/100).toFixed(2).replace('.',',');
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dStart=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime();};
+const ddmm=ts=>{const d=new Date(ts);return p2(d.getDate())+'/'+p2(d.getMonth()+1);};
+const pu=p=>p.price/p.qty;
+const dName=p=>`${escH(p.brand)}${p.size?' · '+escH(p.size):''}`;
+const gKey=p=>(p.brand+'|'+p.size).toLowerCase().trim();
+const sKey=s=>(s||'').toLowerCase().trim();
+const num1=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const daysTxt=d=>d<1?'menos de 1 dia':d<10?num1(d)+' dias':Math.round(d)+' dias';
+const dLogs=()=>D.dia.log;
+const dSince=t=>dLogs().filter(l=>l.t>=t).length;
+function dPerDay(){
+  const now=Date.now(),L=dLogs().filter(l=>l.t>=now-7*DAYMS);if(!L.length)return 0;
+  const first=Math.min(...L.map(l=>l.t));return L.length/clamp((now-first)/DAYMS,1,7);
+}
+function dAvg(days){
+  const now=Date.now(),L=dLogs().filter(l=>l.t>=now-days*DAYMS);if(!L.length)return 0;
+  const first=Math.min(...L.map(l=>l.t));return L.length/clamp((now-first)/DAYMS,1,days);
+}
+const activePack=()=>D.dia.packs.find(p=>p.id===D.dia.active&&!p.end)||null;
+
+function dGroups(){
+  const g={};
+  D.dia.packs.forEach(p=>{
+    const k=gKey(p),o=g[k]=g[k]||{brand:p.brand,size:p.size,stores:{}};
+    const sk=sKey(p.store),c=o.stores[sk];
+    if(!c||p.bought>c.bought)o.stores[sk]={name:p.store||'Sem local',unit:pu(p),bought:p.bought,price:p.price,qty:p.qty};
+  });
+  Object.values(g).forEach(o=>{o.list=Object.values(o.stores).sort((a,b)=>a.unit-b.unit);});
+  return g;
+}
+function isBest(p){
+  const o=dGroups()[gKey(p)];
+  return !!o&&o.list.length>1&&sKey(o.list[0].name)===sKey(p.store);
+}
+
+/* ---- log ---- */
+function addChange(t,k){const e={id:uid(),t,k};D.dia.log.push(e);D.dia.log.sort((a,b)=>a.t-b.t);save();return e;}
+function delChange(id){const i=D.dia.log.findIndex(l=>l.id===id);if(i<0)return null;const e=D.dia.log.splice(i,1)[0];save();return e;}
+function reinsert(e){D.dia.log.push(e);D.dia.log.sort((a,b)=>a.t-b.t);save();}
+
+/* ---- render ---- */
+function renderDiaHero(){
+  const L=dLogs(),last=L[L.length-1],h=$('#dHero');
+  if(!last){h.innerHTML='<div class="dh-s">Última troca</div><div class="dh-b">—</div><div class="dh-s">Registre a primeira troca abaixo</div>';return;}
+  const m=Math.floor((Date.now()-last.t)/60000);
+  const big=m<1?'agora':m<60?`${m}<small>min</small>`:`${Math.floor(m/60)}<small>h</small> ${p2(m%60)}<small>min</small>`;
+  h.innerHTML=`<div class="dh-s">Última troca${m>=1?' · há':''}</div><div class="dh-b">${big}</div><div class="dh-s">${clock(last.t)} · ${DKIND[last.k]||''}</div>`;
+}
+function renderDia(){
+  renderDiaHero();
+  $$('#dKind button').forEach(b=>b.classList.toggle('sel',b.dataset.k===D.dia.kind));
+  const now=Date.now(),t0=dStart(now),y0=t0-DAYMS;
+  const n0=dSince(t0),ny=dLogs().filter(l=>l.t>=y0&&l.t<t0).length,n7=dSince(now-7*DAYMS),n30=dSince(now-30*DAYMS);
+  $('#dTiles').innerHTML=
+    `<div class="tile"><b>${n0}<small>hoje</small></b><span>ontem ${ny}</span></div>`+
+    `<div class="tile"><b>${n7}<small>7 dias</small></b><span>${num1(dAvg(7))} por dia</span></div>`+
+    `<div class="tile"><b>${n30}<small>30 dias</small></b><span>${num1(dAvg(30))} por dia</span></div>`;
+  const today=dLogs().filter(l=>l.t>=t0).slice().reverse();
+  $('#dLog').innerHTML=today.length?`<div class="dlog">${today.map(l=>`<div class="dli"><b>${clock(l.t)}</b><span>${DKIND[l.k]||''}</span><button data-act="del" data-id="${l.id}" aria-label="Apagar troca">×</button></div>`).join('')}</div>`:'<p class="note" style="margin:0 4px">Nenhuma troca hoje ainda.</p>';
+  renderDiaPacks();
+}
+function renderDiaPacks(){
+  const P=D.dia.packs.slice().sort((a,b)=>b.bought-a.bought),a=activePack(),pd=dPerDay();
+  if(a){
+    const used=dSince(a.start),rem=Math.max(0,a.qty-used),pct=clamp(used/a.qty*100,0,100);
+    const left=pd>0?rem/pd:null,total=pd>0?a.qty/pd:null;
+    $('#dPack').innerHTML=`<button class="sidecard dpk" data-act="pack" data-id="${a.id}" style="margin-top:0">
+      <div class="dpk-t"><b>${dName(a)}</b><span class="bdg on">Em uso</span></div>
+      <div class="dpk-n">${rem}<small> de ${a.qty} fraldas</small></div>
+      <div class="pbar"><i style="width:${pct}%"></i></div>
+      <div class="dpk-s">${rem===0?'Acabou? Toque para marcar o pacote como terminado.':left!=null?`Faltam ~${daysTxt(left)} · pacote todo dura ~${daysTxt(total)}`:'Registre trocas para estimar a duração'} · aberto em ${ddmm(a.start)}</div></button>`;
+  }else $('#dPack').innerHTML='<p class="note" style="margin:0 4px">Nenhum pacote em uso. Toque em um pacote abaixo e escolha <b>Começar a usar</b>.</p>';
+  $('#dPacks').innerHTML=P.length?P.map(p=>{
+    const st=p.end?'<span class="bdg">Acabou</span>':p.id===D.dia.active?'<span class="bdg on">Em uso</span>':'<span class="bdg">Guardado</span>';
+    const dur=p.end&&p.start?Math.max(.1,(p.end-p.start)/DAYMS):0;
+    return `<button class="pk" data-act="pack" data-id="${p.id}">
+      <div class="dpk-t"><b>${dName(p)}</b>${isBest(p)?'<span class="bdg best">Mais barato</span>':''}${st}</div>
+      <div class="dpk-s">${p.qty} fraldas · ${brl(p.price)} · <b>${brl(pu(p))}</b>/fralda</div>
+      <div class="dpk-s">${p.store?escH(p.store)+' · ':''}comprado em ${ddmm(p.bought)}${dur?` · durou ${daysTxt(dur)} (${brl(p.price/dur)}/dia)`:''}</div></button>`;}).join(''):'<p class="note" style="margin:0 4px">Cadastre o primeiro pacote para acompanhar preço e duração.</p>';
+  /* onde é mais barato */
+  const G=Object.values(dGroups()),multi=G.filter(g=>g.list.length>1);
+  $('#dBest').innerHTML=G.length?G.map(g=>{
+    const best=g.list[0];
+    return `<div class="sidecard dbest"><div class="dpk-t"><b>${escH(g.brand)}${g.size?' · '+escH(g.size):''}</b></div>`+
+      g.list.map((s,i)=>`<div class="dbr${i===0&&g.list.length>1?' top':''}"><span class="dn">${escH(s.name)}</span><span class="dv">${brl(s.unit)}<small>/un</small></span>${i===0?(g.list.length>1?'<span class="bdg best">Mais barato</span>':''):`<span class="bdg">+${Math.round((s.unit/best.unit-1)*100)}%</span>`}</div>`).join('')+
+      (g.list.length<2?'<div class="dpk-s">Registre a compra em outro local para comparar.</div>':'')+'</div>';}).join(''):'<p class="note" style="margin:0 4px">Quando você cadastrar pacotes de lugares diferentes, o app mostra onde cada marca sai mais barata.</p>';
+  /* custos */
+  const sum30=D.dia.packs.filter(p=>p.bought>=Date.now()-30*DAYMS).reduce((s,p)=>s+p.price,0);
+  const tp=D.dia.packs.reduce((s,p)=>s+p.price,0),tq=D.dia.packs.reduce((s,p)=>s+p.qty,0),avgU=tq?tp/tq:0;
+  const fin=D.dia.packs.filter(p=>p.end&&p.start),avgD=fin.length?fin.reduce((s,p)=>s+Math.max(.1,(p.end-p.start)/DAYMS),0)/fin.length:0;
+  const perDay=dPerDay();
+  $('#dCost').innerHTML=D.dia.packs.length?`<div class="rows" style="margin-top:0">
+    <div class="row"><span class="t">Gasto em 30 dias</span><span class="v">${brl(sum30)}</span></div>
+    <div class="row"><span class="t">Preço médio por fralda</span><span class="v">${brl(avgU)}</span></div>
+    <div class="row"><span class="t">Custo por dia (estimado)</span><span class="v">${perDay?brl(perDay*avgU):'—'}</span></div>
+    <div class="row"><span class="t">Duração média do pacote</span><span class="v">${avgD?daysTxt(avgD):'—'}</span></div></div>`:'<p class="note" style="margin:0 4px">Os custos aparecem depois do primeiro pacote.</p>';
+}
+ENTER.dia=renderDia;
+setInterval(()=>{if(cur==='dia'&&!$('#sheet').classList.contains('on'))renderDiaHero();},30000);
+
+/* ---- registrar troca ---- */
+$('#dKind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.dia.kind=b.dataset.k;save();haptic('select');renderDia();});
+function logChange(t){
+  const e=addChange(t,D.dia.kind);haptic('success');
+  toast(`Troca registrada às ${clock(t)}`,()=>{delChange(e.id);renderDia();haptic('light');});
+  renderDia();
+}
+$('#dAdd').addEventListener('click',()=>logChange(Date.now()));
+$('#dOther').addEventListener('click',()=>{
+  openSheet(`<h3>Troca em outro horário</h3><p>Digite a hora da troca (ex.: 0730). Se for no futuro, vale para ontem.</p>
+    <input class="tin" id="dT" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="--:--" style="width:100%;margin-bottom:14px">
+    <button class="btn" id="dTok"><span class="lbl">Registrar</span></button><button class="link" id="dTno">Cancelar</button>`,c=>{
+    const el=$('#dT',c);el.value=clock(Date.now());setTimeout(()=>el.select(),50);
+    el.addEventListener('input',()=>{el.value=fmtIn(el.value);});
+    const ok=()=>{const t=parseIn(el.value);if(!t){haptic('medium');toast('Digite um horário válido');return;}const[h,m]=t.split(':');closeSheet();logChange(atClock(+h,+m,Date.now()));};
+    $('#dTok',c).onclick=ok;el.addEventListener('keydown',ev=>{if(ev.key==='Enter')ok();});$('#dTno',c).onclick=closeSheet;});
+});
+$('#s-dia').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='del'){const x=delChange(b.dataset.id);if(x){haptic('light');toast('Troca apagada',()=>{reinsert(x);renderDia();});renderDia();}}
+  else if(b.dataset.act==='pack')packSheet(b.dataset.id);
+});
+
+/* ---- pacotes ---- */
+function startPack(p){
+  const prev=activePack();if(prev&&prev.id!==p.id)prev.end=Date.now();
+  p.start=Date.now();p.end=0;D.dia.active=p.id;save();
+}
+function packSheet(id){
+  const p=D.dia.packs.find(x=>x.id===id);if(!p)return;
+  const act=p.id===D.dia.active&&!p.end;
+  openSheet(`<h3>${dName(p)}</h3><p>${p.qty} fraldas · ${brl(p.price)} · ${brl(pu(p))} por fralda${p.store?' · '+escH(p.store):''}</p>
+    <div class="rows" style="margin:0 0 6px">
+    ${p.end?'':act?'<button class="row" id="pkEnd"><span class="t">Marcar como acabou</span></button>':'<button class="row" id="pkUse"><span class="t">Começar a usar</span></button>'}
+    <button class="row" id="pkEdit"><span class="t">Editar</span></button></div>
+    <button class="link" id="pkDel" style="color:#ff8f9a">Excluir pacote</button><button class="link" id="pkNo">Fechar</button>`,c=>{
+    const u=$('#pkUse',c),en=$('#pkEnd',c);
+    if(u)u.onclick=()=>{closeSheet();startPack(p);haptic('success');toast('Pacote em uso');renderDia();};
+    if(en)en.onclick=()=>{closeSheet();p.end=Date.now();D.dia.active='';save();haptic('success');toast(`Pacote acabou · durou ${daysTxt(Math.max(.1,(p.end-p.start)/DAYMS))}`);renderDia();};
+    $('#pkEdit',c).onclick=()=>{closeSheet();setTimeout(()=>packForm(p),250);};
+    $('#pkDel',c).onclick=()=>{closeSheet();const i=D.dia.packs.indexOf(p),was=D.dia.active===p.id;D.dia.packs.splice(i,1);if(was)D.dia.active='';save();haptic('medium');toast('Pacote excluído',()=>{D.dia.packs.splice(i,0,p);if(was)D.dia.active=p.id;save();renderDia();});renderDia();};
+    $('#pkNo',c).onclick=closeSheet;});
+}
+function packForm(edit){
+  const p=edit||{brand:'',size:'M',qty:'',price:'',store:''};
+  const brands=[...new Set(D.dia.packs.map(x=>x.brand))],stores=[...new Set(D.dia.packs.map(x=>x.store).filter(Boolean))];
+  let size=p.size;
+  openSheet(`<h3>${edit?'Editar pacote':'Novo pacote'}</h3>
+    <div class="rows" style="margin:0 0 10px">
+      <label class="row"><span class="t">Marca</span><input id="fBrand" list="dBrands" placeholder="Ex.: Pampers" value="${escH(p.brand)}"></label>
+      <div class="szs" id="fSizes">${SIZES.map(s=>`<button type="button" data-s="${s}" class="${s===size?'sel':''}">${s}</button>`).join('')}</div>
+      <label class="row"><span class="t">Fraldas no pacote</span><input id="fQty" inputmode="numeric" placeholder="Ex.: 90" value="${p.qty}"></label>
+      <label class="row"><span class="t">Preço do pacote</span><input id="fPrice" inputmode="decimal" placeholder="R$ 0,00" value="${p.price?String(p.price).replace('.',','):''}"></label>
+      <label class="row"><span class="t">Local da compra</span><input id="fStore" list="dStores" placeholder="Ex.: Atacadão" value="${escH(p.store||'')}"></label>
+      ${edit?'':'<button type="button" class="row" id="fUse" role="switch" aria-checked="true"><span class="t">Já estou usando este pacote</span><span class="sw"></span></button>'}
+    </div>
+    <datalist id="dBrands">${brands.map(b=>`<option value="${escH(b)}">`).join('')}</datalist><datalist id="dStores">${stores.map(b=>`<option value="${escH(b)}">`).join('')}</datalist>
+    <div class="dprev" id="fPrev"></div>
+    <button class="btn" id="fOk"><span class="lbl">${edit?'Salvar':'Adicionar pacote'}</span></button><button class="link" id="fNo">Cancelar</button>`,c=>{
+    const g=id=>$('#'+id,c),num=v=>parseFloat(String(v).replace(/\./g,'').replace(',','.'))||0;
+    const val=()=>({brand:g('fBrand').value.trim()||'Sem marca',size,qty:Math.round(num(g('fQty').value)),price:Math.round(num(g('fPrice').value)*100)/100,store:g('fStore').value.trim()});
+    const prev=()=>{
+      const v=val(),el=g('fPrev');
+      if(v.qty<1||v.price<=0){el.innerHTML='';return;}
+      const u=v.price/v.qty,o=dGroups()[gKey(v)];let cmp='';
+      if(o){const others=o.list.filter(s=>sKey(s.name)!==sKey(v.store));
+        if(others.length){const b=others[0],r=u/b.unit-1;
+          cmp=Math.abs(r)<.005?`Igual ao preço em ${escH(b.name)}.`:r<0?`<span class="ok">${Math.round(-r*100)}% mais barato</span> que em ${escH(b.name)} (${brl(b.unit)}).`:`<span class="no">${Math.round(r*100)}% mais caro</span> que em ${escH(b.name)} (${brl(b.unit)}).`;}}
+      el.innerHTML=`<b>${brl(u)}</b> por fralda${cmp?'<br>'+cmp:''}`;
+    };
+    ['fBrand','fQty','fPrice','fStore'].forEach(id=>g(id).addEventListener('input',prev));
+    g('fSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;haptic('select');$$('#fSizes button',c).forEach(x=>x.classList.toggle('sel',x===b));prev();});
+    const sw=g('fUse');if(sw)sw.onclick=()=>{haptic('select');sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')!=='true');};
+    prev();
+    g('fNo').onclick=closeSheet;
+    g('fOk').onclick=()=>{
+      const v=val();if(v.qty<1||v.price<=0){haptic('medium');toast('Informe a quantidade e o preço do pacote');return;}
+      closeSheet();
+      if(edit){Object.assign(edit,v);}
+      else{const n=Object.assign({id:uid(),bought:Date.now(),start:0,end:0},v);D.dia.packs.push(n);if(sw&&sw.getAttribute('aria-checked')==='true')startPack(n);}
+      save();haptic('success');toast(edit?'Pacote atualizado':'Pacote adicionado');renderDia();
+    };
+  });
+}
+$('#dNew').addEventListener('click',()=>packForm());
+$('#setCsvD').addEventListener('click',()=>{
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const rows=['Tipo;Data;Hora;Detalhe'];
+  D.dia.log.forEach(l=>{const d=new Date(l.t);rows.push(['Troca',d.toLocaleDateString('pt-BR'),clock(l.t),q(DKIND[l.k]||'')].join(';'));});
+  rows.push('');rows.push('Marca;Tamanho;Fraldas;Preço;Preço por fralda;Local;Comprado em;Começou;Acabou');
+  D.dia.packs.forEach(p=>rows.push([q(p.brand),p.size,p.qty,String(p.price).replace('.',','),String(Math.round(pu(p)*100)/100).replace('.',','),q(p.store||''),new Date(p.bought).toLocaleDateString('pt-BR'),p.start?new Date(p.start).toLocaleDateString('pt-BR'):'',p.end?new Date(p.end).toLocaleDateString('pt-BR'):''].join(';')));
+  download('mimo-fraldas.csv','text/csv;charset=utf-8','﻿'+rows.join('\n'));haptic('success');toast('Arquivo CSV criado');
+});
 
 })();
 
