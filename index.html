@@ -226,6 +226,24 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 @keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(18deg);opacity:1}}
 .side.sel .sorb{transform:scale(1.08);filter:drop-shadow(0 10px 18px var(--c2));animation:sbreathe 4s ease-in-out infinite}
 @keyframes sbreathe{50%{transform:scale(1.17)}}
+
+/* enchimento do seio */
+.sorb svg{transform-origin:50% 86%;transition:transform 1.2s cubic-bezier(.3,1.4,.5,1),opacity 1s;transform:scale(calc(.6 + .4*var(--lv,1)),calc(.46 + .54*var(--lv,1)));opacity:calc(.55 + .45*var(--lv,1))}
+.side.R .sorb svg{transform:scale(calc(-.6 - .4*var(--lv,1)),calc(.46 + .54*var(--lv,1)))}
+.side.full:not(.drain) .sorb svg{animation:swellL 3.8s ease-in-out infinite}
+.side.R.full:not(.drain) .sorb svg{animation-name:swellR}
+@keyframes swellL{50%{transform:scale(1.045,1.06)}}
+@keyframes swellR{50%{transform:scale(-1.045,1.06)}}
+.side.drain .sorb svg{animation:squeezeL .9s ease-in-out infinite}
+.side.R.drain .sorb svg{animation-name:squeezeR}
+@keyframes squeezeL{50%{transform:scale(calc(.6 + .4*var(--lv,1) - .05),calc(.46 + .54*var(--lv,1) + .04))}}
+@keyframes squeezeR{50%{transform:scale(calc(-.6 - .4*var(--lv,1) + .05),calc(.46 + .54*var(--lv,1) + .04))}}
+.flv{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:3px;width:78%}
+.flv i{display:block;width:100%;height:5px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.flv u{display:block;height:100%;width:calc(var(--lv,1)*100%);border-radius:5px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width 1.2s var(--spring)}
+.flv em{font-style:normal;font-size:10.5px;color:var(--fg-dim);font-weight:600}
+.side.drain .flv em{color:var(--c1)}
+@media (prefers-reduced-motion:reduce){.sorb svg{animation:none!important}}
 .side b{font-size:14.5px;font-weight:600}
 .side small{font-size:11.5px;color:var(--fg-dim);font-variant-numeric:tabular-nums}
 .sugg{z-index:5;position:absolute;top:8px;right:8px;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:9px;background:#fff;color:var(--ink);opacity:0;transform:scale(.5);transition:opacity .35s,transform .5s var(--spring)}
@@ -591,8 +609,8 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
           <div class="sidecard rise" style="--d:5">
             <div class="sc-t">Qual seio?</div>
             <div class="sides" id="sides">
-              <button class="side L" data-s="L"><span class="sugg">Vez deste</span><span class="sorb"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="bbL" cx=".34" cy=".26" r="1"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".5" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><linearGradient id="bsL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".8"/></linearGradient><radialGradient id="baL" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c2)" stop-opacity=".95"/><stop offset=".62" style="stop-color:var(--c2)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity="0"/></radialGradient><radialGradient id="bnL" cx=".38" cy=".3" r=".85"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".6" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><clipPath id="bcL"><path id="bpL" d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z"/></clipPath></defs><path d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z" fill="url(#bbL)"/><g clip-path="url(#bcL)"><rect x="0" y="30" width="76" height="46" fill="url(#bsL)"/></g><ellipse cx="35" cy="43" rx="17" ry="16" fill="url(#baL)"/><ellipse cx="35" cy="43.500" rx="10.500" ry="9.800" fill="none" style="stroke:var(--c3)" stroke-opacity=".28" stroke-width=".8"/><ellipse cx="35" cy="44" rx="6" ry="5.600" fill="url(#bnL)"/><ellipse cx="33.300" cy="42" rx="2.200" ry="1.400" fill="#fff" opacity=".6"/><path d="M13 28C15 19 21 14 29 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path class="spk" d="M62 11q1.200 5 6 6q-4.800 1-6 6q-1.200-5-6-6q4.800-1 6-6z" fill="#fff" opacity=".85"/></svg></span><i class="drop"></i><i class="drop"></i><i class="drop"></i><b>Esquerdo</b><small>—</small></button>
-              <button class="side R" data-s="R"><span class="sugg">Vez deste</span><span class="sorb"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="bbR" cx=".34" cy=".26" r="1"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".5" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><linearGradient id="bsR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".8"/></linearGradient><radialGradient id="baR" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c2)" stop-opacity=".95"/><stop offset=".62" style="stop-color:var(--c2)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity="0"/></radialGradient><radialGradient id="bnR" cx=".38" cy=".3" r=".85"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".6" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><clipPath id="bcR"><path id="bpR" d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z"/></clipPath></defs><path d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z" fill="url(#bbR)"/><g clip-path="url(#bcR)"><rect x="0" y="30" width="76" height="46" fill="url(#bsR)"/></g><ellipse cx="35" cy="43" rx="17" ry="16" fill="url(#baR)"/><ellipse cx="35" cy="43.500" rx="10.500" ry="9.800" fill="none" style="stroke:var(--c3)" stroke-opacity=".28" stroke-width=".8"/><ellipse cx="35" cy="44" rx="6" ry="5.600" fill="url(#bnR)"/><ellipse cx="33.300" cy="42" rx="2.200" ry="1.400" fill="#fff" opacity=".6"/><path d="M13 28C15 19 21 14 29 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path class="spk" d="M62 11q1.200 5 6 6q-4.800 1-6 6q-1.200-5-6-6q4.800-1 6-6z" fill="#fff" opacity=".85"/></svg></span><i class="drop"></i><i class="drop"></i><i class="drop"></i><b>Direito</b><small>—</small></button>
+              <button class="side L" data-s="L"><span class="sugg">Vez deste</span><span class="sorb"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="bbL" cx=".34" cy=".26" r="1"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".5" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><linearGradient id="bsL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".8"/></linearGradient><radialGradient id="baL" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c2)" stop-opacity=".95"/><stop offset=".62" style="stop-color:var(--c2)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity="0"/></radialGradient><radialGradient id="bnL" cx=".38" cy=".3" r=".85"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".6" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><clipPath id="bcL"><path id="bpL" d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z"/></clipPath></defs><path d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z" fill="url(#bbL)"/><g clip-path="url(#bcL)"><rect x="0" y="30" width="76" height="46" fill="url(#bsL)"/></g><ellipse cx="35" cy="43" rx="17" ry="16" fill="url(#baL)"/><ellipse cx="35" cy="43.500" rx="10.500" ry="9.800" fill="none" style="stroke:var(--c3)" stroke-opacity=".28" stroke-width=".8"/><ellipse cx="35" cy="44" rx="6" ry="5.600" fill="url(#bnL)"/><ellipse cx="33.300" cy="42" rx="2.200" ry="1.400" fill="#fff" opacity=".6"/><path d="M13 28C15 19 21 14 29 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path class="spk" d="M62 11q1.200 5 6 6q-4.800 1-6 6q-1.200-5-6-6q4.800-1 6-6z" fill="#fff" opacity=".85"/></svg></span><i class="drop"></i><i class="drop"></i><i class="drop"></i><b>Esquerdo</b><small>—</small><span class="flv"><i><u></u></i><em class="flv-t"></em></span></button>
+              <button class="side R" data-s="R"><span class="sugg">Vez deste</span><span class="sorb"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="bbR" cx=".34" cy=".26" r="1"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".5" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><linearGradient id="bsR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".8"/></linearGradient><radialGradient id="baR" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c2)" stop-opacity=".95"/><stop offset=".62" style="stop-color:var(--c2)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity="0"/></radialGradient><radialGradient id="bnR" cx=".38" cy=".3" r=".85"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".6" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><clipPath id="bcR"><path id="bpR" d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z"/></clipPath></defs><path d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z" fill="url(#bbR)"/><g clip-path="url(#bcR)"><rect x="0" y="30" width="76" height="46" fill="url(#bsR)"/></g><ellipse cx="35" cy="43" rx="17" ry="16" fill="url(#baR)"/><ellipse cx="35" cy="43.500" rx="10.500" ry="9.800" fill="none" style="stroke:var(--c3)" stroke-opacity=".28" stroke-width=".8"/><ellipse cx="35" cy="44" rx="6" ry="5.600" fill="url(#bnR)"/><ellipse cx="33.300" cy="42" rx="2.200" ry="1.400" fill="#fff" opacity=".6"/><path d="M13 28C15 19 21 14 29 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path class="spk" d="M62 11q1.200 5 6 6q-4.800 1-6 6q-1.200-5-6-6q4.800-1 6-6z" fill="#fff" opacity=".85"/></svg></span><i class="drop"></i><i class="drop"></i><i class="drop"></i><b>Direito</b><small>—</small><span class="flv"><i><u></u></i><em class="flv-t"></em></span></button>
             </div>
           </div>
           <div class="miniplay rise" style="--d:6" id="miniPl">
@@ -1048,7 +1066,31 @@ function renderSides(){
     const s=b.dataset.s;b.classList.toggle('sel',s===cs);b.classList.toggle('isnext',s===sg);b.classList.toggle('run',D.timer.running&&mode==='timer');
     const lf=lastOn(s);$('small',b).textContent=lf?`Última: ${clock(lf.start)} · ${fmtDur(lf.dur)}`:'Ainda sem registro';
   });
-  applySideColors();renderCenter();
+  applySideColors();renderCenter();updateFill();
+}
+
+/* Enchimento dos seios: esvazia mamando, enche descansando */
+const FILL_MIN=.18,DRAIN_MS=20*60000,REFILL_MS=3*3600000;
+function fillOf(s,now){
+  let lv=1,prev=null;const lim=now-24*3600000;
+  const fs=D.feeds.filter(f=>f.side===s&&f.start>lim).sort((a,b)=>a.start-b.start).map(f=>({a:f.start,e:f.start+f.dur*1000}));
+  if(D.timer&&timerActive()&&D.timer.side===s){const e=elapsedMs();fs.push({a:now-e,e:now});}
+  for(const f of fs){
+    if(prev!==null)lv=Math.min(1,lv+Math.max(0,f.a-prev)/REFILL_MS);
+    lv=Math.max(FILL_MIN,lv-(1-FILL_MIN)*Math.max(0,f.e-f.a)/DRAIN_MS);prev=f.e;
+  }
+  if(prev!==null&&now>prev)lv=Math.min(1,lv+(now-prev)/REFILL_MS);
+  return lv;
+}
+function updateFill(){
+  const now=Date.now(),run=D.timer.running&&mode==='timer';
+  $$('.side').forEach(b=>{
+    const s=b.dataset.s,lv=fillOf(s,now),pct=Math.round(lv*100);
+    const draining=run&&D.timer.side===s;
+    b.style.setProperty('--lv',lv.toFixed(3));
+    b.classList.toggle('full',lv>=.97);b.classList.toggle('drain',draining);
+    const t=$('.flv-t',b);if(t)t.textContent=draining?`Esvaziando · ${pct}%`:lv>=.97?'Cheio':lv<=.3?`Vazio · ${pct}%`:`Enchendo · ${pct}%`;
+  });
 }
 $('#sides').addEventListener('click',e=>{
   const b=e.target.closest('.side');if(!b)return;
@@ -1453,7 +1495,7 @@ setInterval(()=>{
     if(mode==='timer'){fd.set(Math.min(60,e/60000));renderCenter();}
     const m=Math.floor(e/60000);if(lastMin>=0&&m>lastMin&&m>0)haptic('light',true);lastMin=m;
   }
-  if(++tickN%4===0)slowTick();
+  if(++tickN%4===0){slowTick();updateFill();}
 },250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(D.timer.running)lockScreen(true);slowTick();}});
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.cbtn,.side,.row,.seg button,.tabbar button,.nextpill,.cell,.col,.labs button,.nav button,.link,.tgl'))haptic('soft',true);},{passive:true});
