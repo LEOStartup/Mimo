@@ -157,8 +157,15 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .darcs path{fill:none;stroke-width:6;stroke-linecap:round}
 .darcs{filter:drop-shadow(0 0 5px rgba(143,123,255,.45))}
 .dlbl{font-size:9.5px;font-weight:500;fill:rgba(255,255,255,.5);text-anchor:middle;letter-spacing:.04em}
-.tick{stroke:rgba(255,255,255,.2);stroke-width:1;stroke-linecap:round}
-.tick.m{stroke:rgba(255,255,255,.55);stroke-width:1.5}
+.tick{stroke:rgba(255,255,255,.16);stroke-width:.9;stroke-linecap:round}
+.tick.m{stroke:rgba(255,255,255,.6);stroke-width:1.5}
+.ddisc{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.08);stroke-width:1}
+.dglow{fill:var(--da);opacity:.07;filter:blur(22px);transition:opacity .8s}
+.dial.run .dglow{opacity:.3;animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.14;transform:scale(.92)}}
+.dglow{transform-box:fill-box;transform-origin:center}
+#feedDial .du{display:inline-block;margin-top:9px;padding:4px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#e9e4ff}
+#feedDial .du:empty{display:none}
 .hdl{cursor:grab}
 .hdl .hb{transition:transform .25s var(--spring);transform-box:fill-box;transform-origin:center}
 .dial.drag .hb{transform:scale(1.18)}
@@ -166,10 +173,10 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .dial.run .hb{animation:hpulse 1.6s ease-in-out infinite}
 @keyframes hpulse{50%{transform:scale(1.14)}}
 .dcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;gap:2px;text-align:center}
-.dcenter .k{font-size:12.5px;color:var(--fg-dim);font-weight:500}
-.dcenter .tm{font-family:var(--font);font-size:64px;font-weight:300;letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum","lnum";line-height:1;display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap}
-.dcenter .tm.sm{font-size:46px}
-.dcenter .tm small{font-family:var(--font);font-size:16px;font-weight:500;opacity:.8;letter-spacing:0}
+.dcenter .k{font-size:10.5px;color:var(--fg-dim);font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
+.dcenter .tm{font-family:var(--font);font-size:54px;font-weight:200;letter-spacing:-.035em;background:linear-gradient(180deg,#fff 30%,#d6ccff);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum","lnum";line-height:1;display:flex;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap}
+.dcenter .tm.sm{font-size:42px}
+.dcenter .tm small{font-family:var(--font);font-size:15px;font-weight:500;opacity:.8;letter-spacing:0;-webkit-text-fill-color:rgba(255,255,255,.72)}
 .dcenter .tm.bump{animation:bump .22s var(--ease)}
 @keyframes bump{40%{transform:scale(1.045)}}
 .dcenter .du{font-size:13.5px;line-height:1.4;color:var(--fg-dim);margin-top:5px;font-variant-numeric:tabular-nums}
@@ -185,7 +192,10 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .cbtn:active{transform:scale(.88)}
 .cbtn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cbtn.hide{opacity:0;transform:scale(.4);pointer-events:none}
-.cbtn.play{width:80px;height:80px;border:0;background:linear-gradient(135deg,var(--pb),var(--pa));box-shadow:0 14px 34px -8px var(--pa)}
+.cbtn.play::before{content:'';position:absolute;inset:-2px;border-radius:50%;border:1.5px solid var(--pa);opacity:0;animation:pring 2.6s ease-out infinite;pointer-events:none}
+.ctrls.running .cbtn.play::before{animation-duration:1.8s}
+@keyframes pring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+.cbtn.play{position:relative;width:80px;height:80px;border:0;background:linear-gradient(135deg,var(--pb),var(--pa));box-shadow:0 14px 34px -8px var(--pa)}
 .cbtn.play svg{stroke:var(--ink);fill:var(--ink);width:28px;height:28px;stroke-width:1.6}
 .cbtn.play .ip{display:block}.cbtn.play .iz{display:none}
 .ctrls.running .cbtn.play .ip{display:none}.ctrls.running .cbtn.play .iz{display:block}
@@ -826,10 +836,10 @@ function makeDial(host,cfg){
   const C=150,R=108;
   const pt=(deg,r=R)=>{const a=deg*Math.PI/180;return[C+r*Math.sin(a),C-r*Math.cos(a)];};
   let ticks='';
-  for(let i=0;i<cfg.ticks;i++){const d=i*360/cfg.ticks,mj=i%cfg.major===0;const[x1,y1]=pt(d,mj?91:96),[x2,y2]=pt(d,101);ticks+=`<line class="tick${mj?' m':''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;}
+  for(let i=0;i<cfg.ticks;i++){const d=i*360/cfg.ticks,mj=i%cfg.major===0;const[x1,y1]=pt(d,mj?92:97),[x2,y2]=pt(d,101);ticks+=`<line class="tick${mj?' m':''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;}
   let labels='';(cfg.labels||[]).forEach(l=>{const[x,y]=pt(l.deg,127);labels+=`<text class="dlbl" x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}">${l.t}</text>`;});
   host.classList.add('dial');if(ro)host.classList.add('ro');
-  host.innerHTML=`<svg viewBox="-14 -14 328 328" aria-hidden="true"><defs><linearGradient id="${id}a" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="250" y2="250"><stop offset="0" style="stop-color:var(--da)"/><stop offset="1" style="stop-color:var(--db)"/></linearGradient><radialGradient id="${id}h" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8e2ff"/></radialGradient></defs><circle class="dtrack" cx="150" cy="150" r="108"/>${ticks}${labels}<g class="darcs"></g><g class="hdl"><g class="hb"><circle r="15" fill="url(#${id}h)" stroke="rgba(255,255,255,.7)"/><circle r="10" style="fill:var(--hc)" opacity=".55"/>${cfg.icon||''}</g></g></svg><div class="dcenter"><div class="k"></div><div class="tm"></div><div class="du"></div></div>`;
+  host.innerHTML=`<svg viewBox="-14 -14 328 328" aria-hidden="true"><defs><linearGradient id="${id}a" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="250" y2="250"><stop offset="0" style="stop-color:var(--da)"/><stop offset="1" style="stop-color:var(--db)"/></linearGradient><radialGradient id="${id}h" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8e2ff"/></radialGradient></defs><circle class="dglow" cx="150" cy="150" r="70"/><circle class="ddisc" cx="150" cy="150" r="90"/><circle class="dtrack" cx="150" cy="150" r="108"/>${ticks}${labels}<g class="darcs"></g><g class="hdl"><g class="hb"><circle r="15" fill="url(#${id}h)" stroke="rgba(255,255,255,.7)"/><circle r="10" style="fill:var(--hc)" opacity=".55"/>${cfg.icon||''}</g></g></svg><div class="dcenter"><div class="k"></div><div class="tm"></div><div class="du"></div></div>`;
   const segG=$('.darcs',host),hdl=$('.hdl',host),kEl=$('.k',host),tmEl=$('.tm',host),duEl=$('.du',host);
   const cc={};
   const NSEG=90,SEG=360/NSEG;segG.innerHTML='<path/>'.repeat(NSEG);const segs=[...segG.children];
