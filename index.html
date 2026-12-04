@@ -48,7 +48,8 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:2px so
 .app[data-bg=main]{--glow:.42;--shade:.16}
 .app[data-bg=dawn]{--night-o:0;--glow:0;--dawn:1}
 @media (max-width:520px),(pointer:coarse),(display-mode:standalone){
-  .stage{gap:0;display:block}
+  html{background:#2f1e63}
+  .stage{gap:0;display:block;background:none}
   .wrap{width:100%!important;height:100%!important}
   .device{width:100%!important;height:100%!important;transform:none!important;border-radius:0;box-shadow:none}
   .app{--top:calc(14px + env(safe-area-inset-top,0px));--bot:calc(22px + env(safe-area-inset-bottom,0px));--tab:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -841,7 +842,7 @@ function fit(){
   wrap.style.width=390*scale+'px';wrap.style.height=844*scale+'px';device.style.transform=`scale(${scale})`;
 }
 addEventListener('resize',fit);fit();
-function setBg(m){app.dataset.bg=m;if(!framed())document.body.style.backgroundColor=m==='light'?'#f5f2ee':'#171038';}
+function setBg(m){app.dataset.bg=m;if(!framed()){const bc=m==='light'?'#f5f2ee':'#2f1e63';document.body.style.backgroundColor=bc;document.documentElement.style.backgroundColor=bc;}}
 const MAIN=['home','hist','sons','alarm','set'];
 let cur=null,gen=0;const ENTER={};
 async function go(id,fast){
