@@ -369,7 +369,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .mnote.on{display:block}
 /* registro manual com cronômetro */
 .mstep{display:flex;align-items:center;justify-content:center;gap:10px}
-.trow{display:flex;align-items:center;justify-content:flex-start;padding-left:34px;gap:10px;margin-bottom:10px}.tl{width:78px;font-size:11px;font-weight:600;color:var(--fg-dim);text-align:left}.tin{width:104px;height:44px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-line);color:var(--fg);font:600 22px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:center;outline:none}.tin:focus{border-color:var(--fg-dim)}.tin::placeholder{color:var(--fg-dim)}.trow .tchip{height:34px;padding:0 8px;min-width:64px;justify-content:center;font-size:14px;color:var(--fg)}
+.trow{display:flex;align-items:center;justify-content:flex-start;padding-left:34px;gap:10px;margin-bottom:10px}.tl{width:78px;font-size:11px;font-weight:600;color:var(--fg-dim);text-align:left}.tin{width:104px;height:44px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-line);color:var(--fg);font:600 22px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:center;outline:none}.tin.bad{border-color:#ff7a8a;color:#ffb3bd}.tin:focus{border-color:var(--fg-dim)}.tin::placeholder{color:var(--fg-dim)}.trow .tchip{height:34px;padding:0 8px;min-width:64px;justify-content:center;font-size:14px;color:var(--fg)}
 .mstep-b{width:auto;padding:0 12px;height:34px;font-size:12px;border-radius:17px;background:var(--glass);border:1px solid var(--glass-line);font-size:14px;font-weight:600;color:var(--fg)}
 #bSave.hide,#bDone.hide{display:none}
 /* gênero */
@@ -902,7 +902,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ================= HOJE ================= */
-let mode='timer',sideSel=null,manSide=null,manualStart=null,manualEnd=Date.now(),endFixed=false,lastMin=-1;
+let mode='timer',sideSel=null,manSide=null,msC=null,meC=null,lastMin=-1;
 const timerActive=()=>D.timer.running||D.timer.acc>0;
 const elapsedMs=()=>D.timer.acc+(D.timer.running?Date.now()-D.timer.startedAt:0);
 const manWhileTimer=()=>mode==='manual'&&timerActive();
@@ -910,12 +910,12 @@ const curSide=()=>manWhileTimer()?(manSide||sugg()):(sideSel||(timerActive()&&D.
 const fd=makeDial($('#feedDial'),{total:60,step:1,min:1,max:60,ticks:60,major:5,value:D.manual,icon:DROP,readonly:true,
   labels:[{t:'0',deg:0},{t:'15',deg:90},{t:'30',deg:180},{t:'45',deg:270}],
   onStart:()=>haptic('soft'),onLimit:()=>haptic('medium'),onEnd:()=>haptic('light'),
-  onChange:v=>{D.manual=v;manualStart=null;save();fd.bump();haptic(v%5===0?'select':'tick');renderCenter();updateManualStart();}});
+  onChange:v=>{D.manual=v;msC=null;save();fd.bump();haptic(v%5===0?'select':'tick');renderCenter();updateManualStart();}});
 const hmsStr=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?`${h}:${p2(m)}:${p2(r)}`:`${p2(m)}:${p2(r)}`;};
 function renderCenter(){
   const sl=SIDE[curSide()];
   if(mode==='timer'){const e=elapsedMs();fd.center(D.timer.running?'Mamando':e>0?'Pausado':'Pronto',hmsStr(e),sl,e>=3600000);}
-  else fd.center('Duração',`${D.manual}<small>min</small>`,sl,false);
+  else fd.center('Duração',manOk()?`${manDur()}<small>min</small>`:'--',sl,false);
 }
 function applySideColors(){
   const s=curSide(),h=$('#feedDial');
@@ -963,37 +963,37 @@ function renderHome(newId){
   renderNext();renderSides();renderMural(newId);updateManualStart();
 }
 ENTER.home=()=>{renderHome();};
-const manS=()=>manualStart??(manualEnd-D.manual*60000);
-const manDur=()=>Math.max(1,Math.min(60,Math.round((manualEnd-manS())/60000)));
-function updateManualStart(){
-  if(!endFixed&&manualStart==null&&mode!=='manual')manualEnd=Date.now();
-  const s=$('#mStart'),e=$('#mEnd');
-  if(document.activeElement!==s)s.value=clock(manS());
-  if(document.activeElement!==e)e.value=clock(manualEnd);
-}
 const atClock=(hh,mm,ref)=>{const d=new Date(ref);d.setHours(hh,mm,0,0);if(d.getTime()>ref)d.setDate(d.getDate()-1);return d.getTime();};
+const clk=s=>{const[h,m]=s.split(':');return[+h,+m];};
+const getE=()=>meC?atClock(...clk(meC),Date.now()):Date.now();
+const getS=()=>msC?atClock(...clk(msC),getE()):getE()-D.manual*60000;
+const manDur=()=>Math.round((getE()-getS())/60000);
+const manOk=()=>{const m=manDur();return m>=1&&m<=60;};
+function updateManualStart(){
+  const s=$('#mStart'),e=$('#mEnd'),ok=manOk();
+  if(document.activeElement!==s)s.value=msC||clock(getS());
+  if(document.activeElement!==e)e.value=meC||clock(getE());
+  s.classList.toggle('bad',!ok);e.classList.toggle('bad',!ok);
+  $('#mNote').innerHTML=ok?'Digite a hora que começou e a que terminou (ex.: 0320). A duração é calculada sozinha.':'<b>Confira os horários:</b> a mamada precisa ter entre 1 e 60 minutos.';
+}
 const fmtIn=v=>{const d=v.replace(/\D/g,'').slice(0,4);return d.length>2?d.slice(0,2)+':'+d.slice(2):d;};
-function parseIn(v){const d=v.replace(/\D/g,'');if(d.length<3)return null;const hh=+d.slice(0,d.length-2),mm=+d.slice(-2);return hh<24&&mm<60?[hh,mm]:null;}
-function applyMan(r,t){
-  const now=Date.now();let s=manS(),e=manualEnd;
-  if(r==='e'){e=atClock(t[0],t[1],now);const sd=new Date(s);s=atClock(sd.getHours(),sd.getMinutes(),e);if(manualStart==null)s=e-D.manual*60000;}
-  else{s=atClock(t[0],t[1],e);}
-  if(e-s<60000)s=e-60000;
-  if(e-s>3600000){s=e-3600000;toast('Máximo de 60 minutos');}
-  manualStart=s;manualEnd=e;endFixed=true;D.manual=manDur();save();
-  haptic('select',true);fd.set(D.manual);renderCenter();
+function parseIn(v){const d=v.replace(/\D/g,'');if(d.length<3)return null;const hh=+d.slice(0,d.length-2),mm=+d.slice(-2);return hh<24&&mm<60?p2(hh)+':'+p2(mm):null;}
+function recompute(){
+  if(manOk()){D.manual=manDur();save();fd.set(D.manual);haptic('select',true);}
+  updateManualStart();renderCenter();
 }
 ['mStart','mEnd'].forEach((id,i)=>{
-  const el=document.getElementById(id),r=i?'e':'s';
-  el.addEventListener('input',()=>{el.value=fmtIn(el.value);const t=el.value.length===5?parseIn(el.value):null;if(t)applyMan(r,t);});
-  el.addEventListener('focus',()=>{el.select();});
-  el.addEventListener('blur',()=>{const t=parseIn(el.value);if(t)applyMan(r,t);updateManualStart();});
+  const el=document.getElementById(id);
+  const set=t=>{if(i)meC=t;else msC=t;};
+  el.addEventListener('input',()=>{el.value=fmtIn(el.value);const t=el.value.length===5?parseIn(el.value):null;if(t){set(t);recompute();}});
+  el.addEventListener('focus',()=>el.select());el.addEventListener('mouseup',ev=>ev.preventDefault());el.addEventListener('touchend',()=>{if(document.activeElement===el)el.select();});
+  el.addEventListener('blur',()=>{const t=parseIn(el.value);if(t){set(t);el.value=t;}recompute();if(!manOk()){haptic('medium');toast('A mamada precisa ter entre 1 e 60 minutos');}});
   el.addEventListener('keydown',ev=>{if(ev.key==='Enter')el.blur();});
 });
-$('#mNow').addEventListener('click',()=>{endFixed=false;manualEnd=Date.now();if(manualStart!=null&&manualEnd-manualStart>3600000)manualStart=manualEnd-3600000;D.manual=manDur();save();haptic('select',true);fd.set(D.manual);updateManualStart();renderCenter();});
+$('#mNow').addEventListener('click',()=>{meC=null;haptic('select',true);recompute();});
 function setMode(m){
   if(m===mode)return;
-  mode=m;manSide=null;manualStart=null;manualEnd=Date.now();endFixed=false;haptic('select');
+  mode=m;manSide=null;msC=null;meC=null;haptic('select');
   $('#modeSeg').dataset.i=m==='manual'?1:0;$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   $('#ctrlT').classList.toggle('off',m!=='timer');$('#ctrlM').classList.toggle('off',m!=='manual');
   fd.readonly(m==='timer');
@@ -1038,8 +1038,9 @@ $('#bStop').addEventListener('click',async()=>{
 });
 $('#bSave').addEventListener('click',async()=>{
   haptic('heavy');
-  const dur=manDur()*60,start=manS();
-  const f=addFeed(start,dur,curSide());manualStart=null;manualEnd=Date.now();endFixed=false;manSide=null;
+  if(!manOk()){haptic('medium');toast('Confira os horários: entre 1 e 60 minutos');return;}
+  const dur=manDur()*60,start=getS();
+  const f=addFeed(start,dur,curSide());msC=null;meC=null;manSide=null;
   await commit(f,$('#feedDial'));
 });
 function flyToMural(fromEl,text,side){
@@ -1321,7 +1322,7 @@ $('#ivDone').addEventListener('click',()=>{D.onboarded=true;save();haptic('succe
 /* ================= clock / lifecycle ================= */
 function renderAll(){renderHome();if(histBuilt)renderHist(false);updateAlarmView();renderSettings();}
 function slowTick(){
-  if(cur==='home'){renderNext();$$('[data-ago]').forEach(s=>{s.textContent=ago(+s.dataset.ago);});if(manualStart==null&&!endFixed&&mode==='manual'){manualEnd=Date.now();updateManualStart();}}
+  if(cur==='home'){renderNext();$$('[data-ago]').forEach(s=>{s.textContent=ago(+s.dataset.ago);});if(mode==='manual')updateManualStart();}
   if(cur==='alarm')updateAlarmView();
   checkAlarm();
 }
