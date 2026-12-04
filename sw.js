@@ -1,4 +1,4 @@
-const CACHE='mimo-v25';
+const CACHE='mimo-v26';
 const CORE=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);await self.skipWaiting();})());});
@@ -16,7 +16,9 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url),same=u.origin===self.location.origin,font=['fonts.googleapis.com','fonts.gstatic.com'].includes(u.hostname);
   if(!same&&!font)return;
-  if(r.mode==='navigate'&&same){e.respondWith(caches.open(CACHE).then(c=>c.match('./index.html')).then(v=>v||fetch(r)));return;}
+  if(r.mode==='navigate'&&same){e.respondWith((async()=>{const c=await caches.open(CACHE);
+    try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),4000);const res=await fetch('./index.html',{cache:'no-store',signal:ctl.signal});clearTimeout(t);if(res.ok){c.put('./index.html',res.clone());return res;}}catch(_){}
+    return (await c.match('./index.html'))||fetch(r);})());return;}
   e.respondWith((async()=>{const c=await caches.open(CACHE),hit=await c.match(r);if(hit)return hit;const res=await fetch(r);if(res.ok||res.type==='opaque')await c.put(r,res.clone());return res;})());
 });
 self.addEventListener('notificationclick',e=>{
