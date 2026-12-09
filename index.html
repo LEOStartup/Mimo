@@ -246,6 +246,12 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 @keyframes squeezeL{50%{transform:scale(calc(.6 + .4*var(--lv,1) - .05),calc(.46 + .54*var(--lv,1) + .04))}}
 @keyframes squeezeR{50%{transform:scale(calc(-.6 - .4*var(--lv,1) + .05),calc(.46 + .54*var(--lv,1) + .04))}}
 @media (prefers-reduced-motion:reduce){.sorb svg{animation:none!important}}
+.burp{display:flex;align-items:center;gap:8px;margin-top:12px;transition:opacity .3s}
+.burp.dim{opacity:.4}
+.burp span{font-size:12.5px;color:var(--fg-dim);font-weight:600;margin-right:auto;padding-left:4px}
+.burp button{height:32px;min-width:62px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--glass-line);color:var(--fg-dim);font-size:13px;font-weight:600;transition:background .3s,color .3s,transform .3s var(--spring)}
+.burp button:active{transform:scale(.94)}
+.burp button.sel{background:#fff;color:var(--ink);border-color:#fff}
 .side b{font-size:14.5px;font-weight:600}
 .side small{font-size:11.5px;color:var(--fg-dim);font-variant-numeric:tabular-nums}
 .sugg{z-index:5;position:absolute;top:8px;right:8px;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:9px;background:#fff;color:var(--ink);opacity:0;transform:scale(.5);transition:opacity .35s,transform .5s var(--spring)}
@@ -613,6 +619,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
               <button class="side L" data-s="L"><span class="sugg">Vez deste</span><span class="sorb"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="bbL" cx=".34" cy=".26" r="1"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".5" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><linearGradient id="bsL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".8"/></linearGradient><radialGradient id="baL" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c2)" stop-opacity=".95"/><stop offset=".62" style="stop-color:var(--c2)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity="0"/></radialGradient><radialGradient id="bnL" cx=".38" cy=".3" r=".85"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".6" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><clipPath id="bcL"><path id="bpL" d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z"/></clipPath></defs><path d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z" fill="url(#bbL)"/><g clip-path="url(#bcL)"><rect x="0" y="30" width="76" height="46" fill="url(#bsL)"/></g><ellipse cx="35" cy="43" rx="17" ry="16" fill="url(#baL)"/><ellipse cx="35" cy="43.500" rx="10.500" ry="9.800" fill="none" style="stroke:var(--c3)" stroke-opacity=".28" stroke-width=".8"/><ellipse cx="35" cy="44" rx="6" ry="5.600" fill="url(#bnL)"/><ellipse cx="33.300" cy="42" rx="2.200" ry="1.400" fill="#fff" opacity=".6"/><path class="mdrop" d="M35 46.500C33.500 49 32.600 50.300 32.600 51.600a2.400 2.400 0 0 0 4.800 0C37.400 50.300 36.500 49 35 46.500Z" style="fill:var(--c3)"/><path d="M13 28C15 19 21 14 29 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path class="spk" d="M62 11q1.200 5 6 6q-4.800 1-6 6q-1.200-5-6-6q4.800-1 6-6z" fill="#fff" opacity=".85"/></svg></span><b>Esquerdo</b><small>—</small></button>
               <button class="side R" data-s="R"><span class="sugg">Vez deste</span><span class="sorb"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="bbR" cx=".34" cy=".26" r="1"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".5" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><linearGradient id="bsR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".8"/></linearGradient><radialGradient id="baR" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c2)" stop-opacity=".95"/><stop offset=".62" style="stop-color:var(--c2)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity="0"/></radialGradient><radialGradient id="bnR" cx=".38" cy=".3" r=".85"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".6" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><clipPath id="bcR"><path id="bpR" d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z"/></clipPath></defs><path d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z" fill="url(#bbR)"/><g clip-path="url(#bcR)"><rect x="0" y="30" width="76" height="46" fill="url(#bsR)"/></g><ellipse cx="35" cy="43" rx="17" ry="16" fill="url(#baR)"/><ellipse cx="35" cy="43.500" rx="10.500" ry="9.800" fill="none" style="stroke:var(--c3)" stroke-opacity=".28" stroke-width=".8"/><ellipse cx="35" cy="44" rx="6" ry="5.600" fill="url(#bnR)"/><ellipse cx="33.300" cy="42" rx="2.200" ry="1.400" fill="#fff" opacity=".6"/><path class="mdrop" d="M35 46.500C33.500 49 32.600 50.300 32.600 51.600a2.400 2.400 0 0 0 4.800 0C37.400 50.300 36.500 49 35 46.500Z" style="fill:var(--c3)"/><path d="M13 28C15 19 21 14 29 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path class="spk" d="M62 11q1.200 5 6 6q-4.800 1-6 6q-1.200-5-6-6q4.800-1 6-6z" fill="#fff" opacity=".85"/></svg></span><b>Direito</b><small>—</small></button>
             </div>
+            <div class="burp" id="burp"><span>Arrotou?</span><button data-b="1">Sim</button><button data-b="0">Não</button></div>
           </div>
           <div class="miniplay rise" style="--d:6" id="miniPl">
             <button class="mp-i" id="mpOpen" aria-label="Abrir sons"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg></button>
@@ -1020,8 +1027,9 @@ const lastOn=s=>{let l=null;for(const f of D.feeds)if(f.side===s&&(!l||f.start>l
 const sugg=()=>{const l=lastFeed();return l?(l.side==='L'?'R':'L'):'L';};
 function nextInfo(){const l=lastFeed();if(!l)return null;return{last:l,due:D.dueOverride||l.start+D.interval*60000,side:sugg()};}
 function byDay(){const m=new Map();for(const f of D.feeds){const k=sod(f.start);let o=m.get(k);if(!o){o={L:0,R:0,n:0};m.set(k,o);}o[f.side]+=f.dur;o.n++;}return m;}
-function addFeed(start,dur,side){
+function addFeed(start,dur,side,burp){
   const f={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),start,dur,side};
+  if(typeof burp==='boolean')f.burp=burp;
   D.feeds.push(f);D.dueOverride=0;D.firedFor=0;save();return f;
 }
 function deleteFeed(id){
@@ -1030,7 +1038,7 @@ function deleteFeed(id){
   toast('Mamada excluída',()=>{D.feeds.push(f);save();haptic('light');renderAll();});
 }
 function muralHTML(list,o={}){
-  return list.slice().sort((a,b)=>b.start-a.start).map((f,i)=>`<div class="mi ${f.side}${f.id===o.newId?' new':''}" data-id="${f.id}" style="--i:${i}"><span class="mdot"></span><button class="mmain" aria-label="${SIDE[f.side]}, ${clock(f.start)}, ${fmtDur(f.dur)}"><div class="mt"><b>${clock(f.start)}</b><span>${SIDE[f.side]}</span></div><div class="md"><b>${fmtDur(f.dur)}</b><span ${o.ago?`data-ago="${f.start+f.dur*1000}"`:''}>${o.ago?ago(f.start+f.dur*1000):'até '+clock(f.start+f.dur*1000)}</span></div></button><div class="mmore"><button class="del">Excluir mamada</button></div></div>`).join('');
+  return list.slice().sort((a,b)=>b.start-a.start).map((f,i)=>`<div class="mi ${f.side}${f.id===o.newId?' new':''}" data-id="${f.id}" style="--i:${i}"><span class="mdot"></span><button class="mmain" aria-label="${SIDE[f.side]}, ${clock(f.start)}, ${fmtDur(f.dur)}"><div class="mt"><b>${clock(f.start)}</b><span>${SIDE[f.side]}${f.burp===true?' · arrotou':f.burp===false?' · não arrotou':''}</span></div><div class="md"><b>${fmtDur(f.dur)}</b><span ${o.ago?`data-ago="${f.start+f.dur*1000}"`:''}>${o.ago?ago(f.start+f.dur*1000):'até '+clock(f.start+f.dur*1000)}</span></div></button><div class="mmore"><button class="del">Excluir mamada</button></div></div>`).join('');
 }
 const EMPTY_I='<svg viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>';
 document.addEventListener('click',e=>{
@@ -1041,7 +1049,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ================= HOJE ================= */
-let mode='timer',sideSel=null,manSide=null,msC=null,meC=null,lastMin=-1;
+let pendBurp=null,mode='timer',sideSel=null,manSide=null,msC=null,meC=null,lastMin=-1;
 const timerActive=()=>D.timer.running||D.timer.acc>0;
 const elapsedMs=()=>D.timer.acc+(D.timer.running?Date.now()-D.timer.startedAt:0);
 const manWhileTimer=()=>mode==='manual'&&timerActive();
@@ -1062,13 +1070,29 @@ function applySideColors(){
   h.style.setProperty('--hc',s==='L'?'#cbbfff':'#ffd9a0');h.style.setProperty('--hi',s==='L'?'#6f58e6':'#ee7a4c');
   $('#ctrlT').classList.toggle('R',s==='R');
 }
+
+/* Arrotou? Sim / Não */
+const inProg=()=>timerActive()||mode==='manual';
+function renderBurp(){
+  const el=$('#burp');if(!el)return;
+  const lf=lastFeed(),ip=inProg(),v=ip?pendBurp:(lf&&typeof lf.burp==='boolean'?lf.burp:null);
+  el.classList.toggle('dim',!ip&&!lf);
+  $$('button',el).forEach(b=>b.classList.toggle('sel',v!==null&&(b.dataset.b==='1')===v));
+}
+$('#burp').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const v=b.dataset.b==='1',ip=inProg();haptic('select');
+  if(ip){pendBurp=pendBurp===v?null:v;}
+  else{const lf=lastFeed();if(!lf)return;lf.burp=lf.burp===v?undefined:v;if(lf.burp===undefined)delete lf.burp;save();renderMural();}
+  renderBurp();
+});
 function renderSides(){
   const cs=curSide(),sg=sugg();
   $$('.side').forEach(b=>{
     const s=b.dataset.s;b.classList.toggle('sel',s===cs);b.classList.toggle('isnext',s===sg);b.classList.toggle('run',D.timer.running&&mode==='timer');
     const lf=lastOn(s);$('small',b).textContent=lf?`${clock(lf.start)} · ${fmtDur(lf.dur)}`:'Ainda sem registro';
   });
-  applySideColors();renderCenter();updateFill();
+  applySideColors();renderCenter();updateFill();renderBurp();
 }
 
 /* Enchimento dos seios: esvazia mamando, enche descansando */
@@ -1156,7 +1180,7 @@ function recompute(){
 $('#mNow').addEventListener('click',()=>{meC=null;haptic('select',true);recompute();});
 function setMode(m){
   if(m===mode)return;
-  mode=m;manSide=null;msC=null;meC=null;haptic('select');
+  mode=m;manSide=null;msC=null;meC=null;if(!timerActive())pendBurp=null;haptic('select');
   $('#modeBtn').classList.toggle('man',m==='manual');$('#modeLbl').textContent=m==='manual'?'Cronômetro':'Manual';
   $('#ctrlT').classList.toggle('off',m!=='timer');$('#ctrlM').classList.toggle('off',m!=='manual');
   fd.readonly(m==='timer');
@@ -1185,7 +1209,7 @@ function pauseTimer(){
 }
 function resetTimer(){D.timer={running:false,startedAt:0,acc:0,t0:0,side:null};save();}
 $('#bPlay').addEventListener('click',()=>{D.timer.running?pauseTimer():startTimer();});
-$('#bDiscard').addEventListener('click',()=>{
+$('#bDiscard').addEventListener('click',()=>{pendBurp=null;
   if(!timerActive())return;
   const snap=JSON.parse(JSON.stringify(D.timer)),keep=elapsedMs(),keepSide=curSide();
   resetTimer();sideSel=null;haptic('medium');fd.sweep(0,500);afterTimerChange();
@@ -1194,16 +1218,16 @@ $('#bDiscard').addEventListener('click',()=>{
 $('#bStop').addEventListener('click',async()=>{
   if(!timerActive())return;
   const e=elapsedMs(),side=curSide(),t0=D.timer.t0||Date.now()-e;
-  if(e<5000){resetTimer();sideSel=null;haptic('light');fd.sweep(0,400);afterTimerChange();toast('Mamada muito curta — não registrada');return;}
+  if(e<5000){pendBurp=null;resetTimer();sideSel=null;haptic('light');fd.sweep(0,400);afterTimerChange();toast('Mamada muito curta — não registrada');return;}
   haptic('heavy');
-  const f=addFeed(t0,Math.round(e/1000),side);
+  const f=addFeed(t0,Math.round(e/1000),side,pendBurp===null?undefined:pendBurp);pendBurp=null;
   resetTimer();await commit(f,$('#feedDial'));
 });
 $('#bSave').addEventListener('click',async()=>{
   haptic('heavy');
   if(!manOk()){haptic('medium');toast('Confira os horários: entre 1 e 60 minutos');return;}
   const dur=manDur()*60,start=getS();
-  const f=addFeed(start,dur,curSide());msC=null;meC=null;manSide=null;
+  const f=addFeed(start,dur,curSide(),pendBurp===null?undefined:pendBurp);pendBurp=null;msC=null;meC=null;manSide=null;
   await commit(f,$('#feedDial'));
 });
 function flyToMural(fromEl,text,side){
@@ -1465,8 +1489,8 @@ function demoFlow(){
 }
 $('#setDemo').addEventListener('click',demoFlow);
 $('#setCsv').addEventListener('click',()=>{
-  const rows=['data,inicio,fim,seio,duracao_min'];
-  feedsSorted().forEach(f=>{const d=new Date(f.start);rows.push(`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())},${clock(f.start)},${clock(f.start+f.dur*1000)},${f.side==='L'?'esquerdo':'direito'},${(f.dur/60).toFixed(1)}`);});
+  const rows=['data,inicio,fim,seio,duracao_min,arrotou'];
+  feedsSorted().forEach(f=>{const d=new Date(f.start);rows.push(`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())},${clock(f.start)},${clock(f.start+f.dur*1000)},${f.side==='L'?'esquerdo':'direito'},${(f.dur/60).toFixed(1)},${f.burp===true?'sim':f.burp===false?'nao':''}`);});
   download('mimo-mamadas.csv','text/csv;charset=utf-8','﻿'+rows.join('\n'));haptic('success');toast('Arquivo CSV criado');
 });
 $('#setClear').addEventListener('click',()=>confirmSheet('Apagar tudo?','Todos os registros de mamadas deste aparelho serão removidos. Isso não pode ser desfeito.','Apagar registros',()=>{
@@ -2095,9 +2119,10 @@ alShow();
 /* ================= Editar mamada (toque no mural) ================= */
 function editFeed(id){
   const f=D.feeds.find(x=>x.id===id);if(!f)return;
-  const orig={side:f.side,start:f.start,dur:f.dur};let side=f.side;
+  const orig={side:f.side,start:f.start,dur:f.dur,burp:f.burp};let side=f.side,burp=typeof f.burp==='boolean'?f.burp:null;
   openSheet(`<h3>Editar mamada</h3><p>${SIDE[f.side]} · ${fmtDur(f.dur)}</p>
     <div class="sidesel" id="efSide"><button type="button" data-s="L" class="${side==='L'?'sel':''}">Esquerdo</button><button type="button" data-s="R" class="${side==='R'?'sel':''}">Direito</button></div>
+    <div class="sidesel" id="efBurp" style="margin-top:-4px"><button type="button" data-b="1" class="${burp===true?'sel':''}">Arrotou</button><button type="button" data-b="0" class="${burp===false?'sel':''}">Não arrotou</button></div>
     <div class="rows" style="margin:0 0 12px">
       <label class="row"><span class="t">Começou às</span><input id="efStart" inputmode="numeric" maxlength="5" autocomplete="off" value="${clock(f.start)}"></label>
       <label class="row"><span class="t">Duração (min)</span><input id="efDur" inputmode="numeric" maxlength="3" autocomplete="off" value="${Math.max(1,Math.round(f.dur/60))}"></label>
@@ -2105,6 +2130,7 @@ function editFeed(id){
     <button class="btn" id="efOk"><span class="lbl">Salvar</span></button>
     <button class="link" id="efDel" style="color:#ff8f9a">Excluir mamada</button><button class="link" id="efNo">Cancelar</button>`,c=>{
     $('#efSide',c).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;side=b.dataset.s;haptic('select');$$('#efSide button',c).forEach(x=>x.classList.toggle('sel',x===b));});
+    $('#efBurp',c).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.b==='1';burp=burp===v?null:v;haptic('select');$$('#efBurp button',c).forEach(x=>x.classList.toggle('sel',burp!==null&&(x.dataset.b==='1')===burp));});
     const st=$('#efStart',c);st.addEventListener('input',()=>{st.value=fmtIn(st.value);});st.addEventListener('focus',()=>st.select());
     $('#efDur',c).addEventListener('focus',e=>e.target.select());
     $('#efNo',c).onclick=closeSheet;
@@ -2114,8 +2140,8 @@ function editFeed(id){
       if(!t){haptic('medium');toast('Digite um horário válido (ex.: 0320)');return;}
       if(!(dm>=1&&dm<=180)){haptic('medium');toast('A duração deve ficar entre 1 e 180 minutos');return;}
       const[h,m]=t.split(':'),d=new Date(orig.start);d.setHours(+h,+m,0,0);
-      f.side=side;f.start=d.getTime();f.dur=dm*60;save();closeSheet();haptic('success');renderAll();
-      toast(side!==orig.side?`Corrigido: ${SIDE[side].toLowerCase()}`:'Mamada atualizada',()=>{f.side=orig.side;f.start=orig.start;f.dur=orig.dur;save();haptic('light');renderAll();});
+      f.side=side;f.start=d.getTime();f.dur=dm*60;if(burp===null)delete f.burp;else f.burp=burp;save();closeSheet();haptic('success');renderAll();
+      toast(side!==orig.side?`Corrigido: ${SIDE[side].toLowerCase()}`:'Mamada atualizada',()=>{f.side=orig.side;f.start=orig.start;f.dur=orig.dur;if(orig.burp===undefined)delete f.burp;else f.burp=orig.burp;save();haptic('light');renderAll();});
     };
   });
 }
