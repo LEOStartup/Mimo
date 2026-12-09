@@ -129,7 +129,15 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .top h1{font-size:28px}
 .top .date{font-size:13px;color:var(--fg-dim);margin-bottom:3px}
 .avatar{width:44px;height:44px;border-radius:50%;flex:none;background:linear-gradient(180deg,#6a5cff 0%,#b563d6 45%,#ff9f7c 82%,#ffc48e 100%);box-shadow:0 8px 24px -6px rgba(181,99,214,.7);animation:breathe 5s ease-in-out infinite}
-.nextpill{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:12px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-line);text-align:left;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nextwrap{margin-top:16px}
+.nextact{display:flex;gap:8px;margin-top:8px}
+.nextact[hidden]{display:none}
+.na{flex:1;height:36px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--glass-line);color:var(--fg);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .3s var(--spring)}
+.na:active{transform:scale(.96)}
+.na.go{background:#fff;color:var(--ink);border-color:#fff}
+.na svg{width:14px;height:14px;fill:currentColor}
+.nextpill.stale .ni{background:rgba(255,255,255,.08)}
+.nextpill{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-top:0;padding:12px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-line);text-align:left;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .nextpill .ni{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
 .nextpill svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nextpill .nt{flex:1;min-width:0}
@@ -623,12 +631,13 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
           <header class="top rise" style="--d:0">
             <div><div class="date cap" id="today"></div><h1 id="hello">Bebê</h1></div>
           </header>
-          <button class="nextpill rise" id="nextpill" style="--d:1">
+          <div class="nextwrap rise" style="--d:1"><button class="nextpill" id="nextpill">
             <span class="ni"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></span>
             <span class="nt"><b id="npA">—</b><span id="npB"></span></span>
             <span class="nsd" id="npD"></span>
             <span class="nbar" id="npBar"></span>
           </button>
+          <div class="nextact" id="nextAct" hidden><button class="na go" id="naGo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Começar</button><button class="na" id="naSnz">Adiar 15 min</button></div></div>
           <div class="modewrap rise" style="--d:2"><span class="trange" id="tRange"></span><button class="modebtn" id="modeBtn" aria-label="Alternar cronômetro e manual"><svg class="mi-p" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16z"/><path d="M13.500 6.500l4 4"/></svg><svg class="mi-c" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/></svg><span id="modeLbl">Manual</span></button></div>
           <div class="rise" style="--d:3"><div id="feedDial"></div></div>
           <div class="ctrlbox rise" style="--d:4">
@@ -1113,7 +1122,7 @@ function renderCenter(){
   const tr=$('#tRange');let tx='',dim=false;
   if(mode==='timer'){
     if(timerActive()){const t0=D.timer.t0||Date.now()-elapsedMs();tx=`${clock(t0)} → ${D.timer.running?'agora':'pausado'}`;}
-    else{const lf=lastFeed();if(lf){tx=`Última ${clock(lf.start)} – ${clock(lf.start+lf.dur*1000)}`;dim=true;}}
+    else{const lf=lastFeed();if(lf){tx=lf.dur<60?`Última ${clock(lf.start)} · ${fmtDur(lf.dur)}`:`Última ${clock(lf.start)} – ${clock(lf.start+lf.dur*1000)}`;dim=true;}}
   }else if(manOk()){tx=`${clock(getS())} → ${clock(getE())}`;}
   if(tr){if(tr.textContent!==tx)tr.textContent=tx;tr.classList.toggle('dim',dim);}
   if(mode==='timer'){const e=elapsedMs();fd.center(D.timer.running?'Mamando':e>0?'Pausado':'Pronto',hmsStr(e),sl,e>=3600000);}
@@ -1207,17 +1216,29 @@ $('#sides').addEventListener('click',e=>{
 });
 function renderNext(){
   const n=nextInfo(),pill=$('#nextpill');
-  if(timerActive()){$('#npA').textContent='Mamada em andamento';$('#npB').textContent=curSide()==='B'?`Mamadeira · ${D.ml} ml`:SIDE[curSide()];$('#npD').style.display='';$('#npD').style.setProperty('--c',sideVar(curSide()));pill.classList.remove('late');return;}
-  if(!n){$('#npA').textContent='Sem mamadas ainda';$('#npB').textContent='Registre a primeira para ver a próxima';pill.classList.remove('late');$('#npBar').style.width='0';$('#npD').style.display='none';return;}
+  if(timerActive()){$('#nextAct').hidden=true;$('#npA').textContent='Mamada em andamento';$('#npB').textContent=curSide()==='B'?`Mamadeira · ${D.ml} ml`:SIDE[curSide()];$('#npD').style.display='';$('#npD').style.setProperty('--c',sideVar(curSide()));pill.classList.remove('late');return;}
+  if(!n){$('#nextAct').hidden=true;$('#npA').textContent='Sem mamadas ainda';$('#npB').textContent='Registre a primeira para ver a próxima';pill.classList.remove('late');$('#npBar').style.width='0';$('#npD').style.display='none';return;}
   $('#npD').style.display='';
-  const now=Date.now(),rem=n.due-now,late=rem<0;
-  $('#npA').textContent=late?`Atrasada há ${fmtMin(Math.max(1,-rem/60000))}`:`Próxima em ${fmtMin(Math.max(1,rem/60000))}`;
-  $('#npB').textContent=`${clock(n.due)} · ${SIDE[n.side]}`;
-  $('#npD').style.setProperty('--c',n.side==='L'?'var(--sL)':'var(--sR)');
-  pill.classList.toggle('late',late);
+  const now=Date.now(),rem=n.due-now,late=rem<0,stale=late&&-rem>60*60000;
+  const sinceLast=(now-n.last.start)/60000;
+  $('#npA').textContent=stale?`Última mamada há ${fmtMin(Math.max(1,sinceLast))}`:late?`Atrasada há ${fmtMin(Math.max(1,-rem/60000))}`:`Próxima em ${fmtMin(Math.max(1,rem/60000))}`;
+  $('#npB').textContent=stale?`às ${clock(n.last.start)} · sugestão: ${SIDE[n.side].toLowerCase()}`:`${clock(n.due)} · ${SIDE[n.side]}`;
+  $('#npD').style.setProperty('--c',sideVar(n.side));
+  pill.classList.toggle('late',late&&!stale);pill.classList.toggle('stale',stale);
+  const act=$('#nextAct');act.hidden=!(late||rem<=45*60000);$('#naSnz').style.display=stale?'none':'';
   $('#npBar').style.width=clamp((now-n.last.start)/(n.due-n.last.start),0,1)*100+'%';
 }
 $('#nextpill').addEventListener('click',()=>{haptic('select');go('alarm',true);});
+$('#naGo').addEventListener('click',()=>{
+  const n=nextInfo();if(timerActive()||!n)return;
+  kindSel='breast';sideSel=n.side;if(mode!=='timer')setMode('timer');
+  startTimer();$('#s-home').scrollTo({top:0,behavior:'smooth'});
+});
+$('#naSnz').addEventListener('click',()=>{
+  const n=nextInfo();if(!n)return;
+  D.dueOverride=Math.max(n.due,Date.now())+15*60000;D.firedFor=0;save();haptic('select');
+  toast(`Adiado: avisamos às ${clock(D.dueOverride)}`);renderNext();updateAlarmView();
+});
 function burpDay(t){
   let y=0,n=0;for(const f of D.feeds)if(sod(f.start)===t&&typeof f.burp==='boolean'){f.burp?y++:n++;}
   return y&&n?'m':y?'y':n?'n':'';
