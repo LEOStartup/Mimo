@@ -22,7 +22,7 @@
 :root{
   --page:#05100f;--ink:#0d0b1f;--cream:#f5f2ee;--night:#171038;
   --violet:#8f7bff;--lav:#c9bfff;--peach:#ffb18a;--pink:#ff8fa3;
-  --sL:#8f7bff;--sR:#ea7a4e;           /* series colors (validated pair) */
+  --sL:#8f7bff;--sR:#ea7a4e;--sB:#4fd1c0;           /* series colors (validated pair) */
   --fg:#fff;--fg-dim:rgba(255,255,255,.66);--glass:rgba(255,255,255,.08);--glass-line:rgba(255,255,255,.14);
   --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.35,.4,1);
   --font:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
@@ -198,6 +198,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .ctrlbox>.off{opacity:0;pointer-events:none;transform:translateY(10px) scale(.97);height:0;overflow:hidden}
 .ctrls{display:flex;justify-content:center;align-items:center;gap:22px;--pa:#8f7bff;--pb:#c9bfff}
 .ctrls.R{--pa:#ff8f6b;--pb:#ffcf9f}
+.ctrls.B{--pa:#2fb5a3;--pb:#8ff0df}
 .cbtn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-line);transition:transform .3s var(--spring),opacity .3s,background .3s,box-shadow .4s}
 .cbtn:active{transform:scale(.88)}
 .cbtn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -255,6 +256,25 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .labs button .bd{margin:3px auto 0}
 .burpsum .bdl{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px}
 .burpsum .bdl .bd{display:inline-block;margin-left:8px}.burpsum .bdl .bd:first-child{margin-left:0}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kseg{display:flex;padding:3px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid var(--glass-line)}
+.kseg button{height:28px;padding:0 12px;border-radius:12px;font-size:12.5px;font-weight:600;color:var(--fg-dim);transition:background .3s,color .3s}
+.kseg button.on{background:#fff;color:var(--ink)}
+.bottle{margin-top:12px;padding:14px 12px 12px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--glass-line)}
+.bottle[hidden],.sides[hidden]{display:none}
+.bml{display:flex;align-items:center;justify-content:center;gap:12px}
+.bsvg{width:44px;height:66px;flex:none}
+.mlb{width:46px;height:46px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-line);color:var(--fg);font-size:24px;font-weight:500;line-height:1;transition:transform .3s var(--spring)}
+.mlb:active{transform:scale(.9)}
+.mlf{display:flex;align-items:baseline;gap:6px;min-width:110px;justify-content:center}
+.mlf input{width:92px;background:none;border:0;outline:0;color:#fff;font-size:44px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mlf span{font-size:16px;color:var(--fg-dim);font-weight:600}
+.mlchips{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.mlchips button{height:32px;padding:0 13px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--glass-line);color:var(--fg-dim);font-size:13px;font-weight:600;transition:background .3s,color .3s}
+.mlchips button.sel{background:#fff;color:var(--ink);border-color:#fff}
+.mllast{display:block;text-align:center;margin-top:10px;font-size:12px;color:var(--fg-dim)}
+.trange{position:absolute;left:2px;top:10px;height:32px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.trange.dim{color:var(--fg-dim);font-weight:500}
 .askb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px;align-items:center}.askb .btn{margin:0!important;width:100%}
 .burp{display:flex;align-items:center;gap:8px;margin-top:12px;transition:opacity .3s}
 .burp.dim{opacity:.4}
@@ -285,7 +305,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .mi.new{animation:minew 1.6s var(--spring) both}
 @keyframes minew{0%{opacity:0;transform:scale(.7)}30%{opacity:1;transform:scale(1.04);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 34px rgba(255,190,150,.55)}100%{transform:none;box-shadow:0 0 0 0 transparent}}
 .mdot{position:absolute;left:-28px;top:17px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #251650}
-.mi.L{--c:var(--sL)}.mi.R{--c:var(--sR)}
+.mi.L{--c:var(--sL)}.mi.R{--c:var(--sR)}.mi.B{--c:var(--sB)}
 .mmain{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;text-align:left}
 .mt{flex:1;min-width:0}
 .mt b,.md b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
@@ -325,7 +345,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .col.sel .val{opacity:1}
 .bar{width:100%;max-width:24px;display:flex;flex-direction:column-reverse;gap:2px}
 .bar i{display:block;width:100%;height:0;transition:height .9s var(--spring);transition-delay:calc(var(--i)*55ms)}
-.bar .L{background:var(--sL)}.bar .R{background:var(--sR);border-radius:4px 4px 0 0}
+.bar .L{background:var(--sL)}.bar .R{background:var(--sR);border-radius:4px 4px 0 0}.bar .B{background:var(--sB);border-radius:4px 4px 0 0}
 .bar .L:last-child{border-radius:4px 4px 0 0}
 .labs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
 .labs button{font-size:11px;color:var(--fg-dim);text-align:center;padding:4px 0;border-radius:8px;transition:color .3s,background .3s}
@@ -527,6 +547,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .mhint{margin:-4px 4px 10px;font-size:12px;color:var(--fg-dim)}
 .mi .mmain{cursor:pointer}
 .sidesel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.sidesel.s3{grid-template-columns:1fr 1fr 1fr}.sidesel.s3 button{padding:14px 4px;font-size:14px}
 .sidesel button{padding:14px 8px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-line);font-size:15px;font-weight:700;color:var(--fg-dim);transition:all .25s var(--ease)}
 .sidesel button.sel{background:#fff;color:var(--ink);border-color:#fff}
 .szs{display:flex;gap:6px}.szs button{flex:1;height:40px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-line);font-size:13px;font-weight:700;color:var(--fg-dim)}
@@ -608,7 +629,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
             <span class="nsd" id="npD"></span>
             <span class="nbar" id="npBar"></span>
           </button>
-          <div class="modewrap rise" style="--d:2"><button class="modebtn" id="modeBtn" aria-label="Alternar cronômetro e manual"><svg class="mi-p" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16z"/><path d="M13.500 6.500l4 4"/></svg><svg class="mi-c" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/></svg><span id="modeLbl">Manual</span></button></div>
+          <div class="modewrap rise" style="--d:2"><span class="trange" id="tRange"></span><button class="modebtn" id="modeBtn" aria-label="Alternar cronômetro e manual"><svg class="mi-p" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16z"/><path d="M13.500 6.500l4 4"/></svg><svg class="mi-c" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/></svg><span id="modeLbl">Manual</span></button></div>
           <div class="rise" style="--d:3"><div id="feedDial"></div></div>
           <div class="ctrlbox rise" style="--d:4">
             <div class="ctrls" id="ctrlT">
@@ -624,10 +645,20 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
             </div>
           </div>
           <div class="sidecard rise" style="--d:5">
-            <div class="sc-t">Qual seio?</div>
+            <div class="sc-top"><div class="sc-t" id="scT">Qual seio?</div><div class="kseg" id="kindSeg"><button data-k="breast" class="on">Peito</button><button data-k="bottle">Mamadeira</button></div></div>
             <div class="sides" id="sides">
               <button class="side L" data-s="L"><span class="sugg">Vez deste</span><span class="sorb"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="bbL" cx=".34" cy=".26" r="1"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".5" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><linearGradient id="bsL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".8"/></linearGradient><radialGradient id="baL" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c2)" stop-opacity=".95"/><stop offset=".62" style="stop-color:var(--c2)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity="0"/></radialGradient><radialGradient id="bnL" cx=".38" cy=".3" r=".85"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".6" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><clipPath id="bcL"><path id="bpL" d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z"/></clipPath></defs><path d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z" fill="url(#bbL)"/><g clip-path="url(#bcL)"><rect x="0" y="30" width="76" height="46" fill="url(#bsL)"/></g><ellipse cx="35" cy="43" rx="17" ry="16" fill="url(#baL)"/><ellipse cx="35" cy="43.500" rx="10.500" ry="9.800" fill="none" style="stroke:var(--c3)" stroke-opacity=".28" stroke-width=".8"/><ellipse cx="35" cy="44" rx="6" ry="5.600" fill="url(#bnL)"/><ellipse cx="33.300" cy="42" rx="2.200" ry="1.400" fill="#fff" opacity=".6"/><path class="mdrop" d="M35 46.500C33.500 49 32.600 50.300 32.600 51.600a2.400 2.400 0 0 0 4.800 0C37.400 50.300 36.500 49 35 46.500Z" style="fill:var(--c3)"/><path d="M13 28C15 19 21 14 29 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path class="spk" d="M62 11q1.200 5 6 6q-4.800 1-6 6q-1.200-5-6-6q4.800-1 6-6z" fill="#fff" opacity=".85"/></svg></span><b>Esquerdo</b><small>—</small></button>
               <button class="side R" data-s="R"><span class="sugg">Vez deste</span><span class="sorb"><svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="bbR" cx=".34" cy=".26" r="1"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".5" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><linearGradient id="bsR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c2)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity=".8"/></linearGradient><radialGradient id="baR" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--c2)" stop-opacity=".95"/><stop offset=".62" style="stop-color:var(--c2)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--c2)" stop-opacity="0"/></radialGradient><radialGradient id="bnR" cx=".38" cy=".3" r=".85"><stop offset="0" style="stop-color:var(--c3)"/><stop offset=".6" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></radialGradient><clipPath id="bcR"><path id="bpR" d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z"/></clipPath></defs><path d="M38 5C52 5 61 9 67 21C73 33 72 48 63 59C55 68 46 71 36 71C20 71 7 60 6 43C5 27 14 13 26 8C30 6 34 5 38 5Z" fill="url(#bbR)"/><g clip-path="url(#bcR)"><rect x="0" y="30" width="76" height="46" fill="url(#bsR)"/></g><ellipse cx="35" cy="43" rx="17" ry="16" fill="url(#baR)"/><ellipse cx="35" cy="43.500" rx="10.500" ry="9.800" fill="none" style="stroke:var(--c3)" stroke-opacity=".28" stroke-width=".8"/><ellipse cx="35" cy="44" rx="6" ry="5.600" fill="url(#bnR)"/><ellipse cx="33.300" cy="42" rx="2.200" ry="1.400" fill="#fff" opacity=".6"/><path class="mdrop" d="M35 46.500C33.500 49 32.600 50.300 32.600 51.600a2.400 2.400 0 0 0 4.800 0C37.400 50.300 36.500 49 35 46.500Z" style="fill:var(--c3)"/><path d="M13 28C15 19 21 14 29 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path class="spk" d="M62 11q1.200 5 6 6q-4.800 1-6 6q-1.200-5-6-6q4.800-1 6-6z" fill="#fff" opacity=".85"/></svg></span><b>Direito</b><small>—</small></button>
+            </div>
+            <div class="bottle" id="bottle" hidden>
+              <div class="bml">
+                <svg class="bsvg" viewBox="0 0 64 96" aria-hidden="true"><defs><clipPath id="bcl"><rect x="14" y="36" width="36" height="54" rx="10"/></clipPath></defs><path d="M32 4c-5 0-8 5-8 11v8h16v-8c0-6-3-11-8-11z" fill="#ffd9a8"/><rect x="18" y="22" width="28" height="12" rx="4" fill="#9a8cff"/><rect x="14" y="36" width="36" height="54" rx="10" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.45)" stroke-width="2"/><g clip-path="url(#bcl)"><rect id="bMilk" x="14" y="36" width="36" height="54" fill="#f6f1ff" style="transform-origin:0 90px;transform:scaleY(0);transition:transform .5s cubic-bezier(.3,1.3,.5,1)"/></g></svg>
+                <button type="button" class="mlb" id="mlM" aria-label="Menos 10 ml">−</button>
+                <label class="mlf"><input id="mlIn" inputmode="numeric" maxlength="3" autocomplete="off" value="90"><span>ml</span></label>
+                <button type="button" class="mlb" id="mlP" aria-label="Mais 10 ml">+</button>
+              </div>
+              <div class="mlchips" id="mlChips"><button data-v="60">60</button><button data-v="90">90</button><button data-v="120">120</button><button data-v="150">150</button><button data-v="180">180</button></div>
+              <small class="mllast" id="mlLast"></small>
             </div>
             <div class="burp" id="burp"><span>Arrotou?</span><button data-b="1">Sim</button><button data-b="0">Não</button></div>
           </div>
@@ -654,10 +685,11 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
             <button id="hNext" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
           <div class="burpsum rise" id="hBurp" style="--d:3;display:none"></div>
+          <div class="burpsum rise" id="hMl" style="--d:3;display:none"></div>
           <div class="view on" id="vWeek">
             <div class="tiles" id="wTiles"></div>
             <div class="chartbox"><div class="sc-t" style="margin:-4px 0 14px -26px">Minutos por dia</div><div class="plot" id="wPlot"></div><div class="labs" id="wLabs"></div><div class="tip" id="wTip"></div></div>
-            <div class="legend"><span><i style="background:var(--sL)"></i>Esquerdo</span><span><i style="background:var(--sR)"></i>Direito</span></div>
+            <div class="legend"><span><i style="background:var(--sL)"></i>Esquerdo</span><span><i style="background:var(--sR)"></i>Direito</span><span id="lgB" style="display:none"><i style="background:var(--sB)"></i>Mamadeira</span></div>
           </div>
           <div class="view" id="vMonth">
             <div class="cal" id="mCal"></div>
@@ -793,7 +825,7 @@ const framed=()=>innerWidth>520;
 
 /* ================= storage ================= */
 const KEY='mimo.v1';
-const defaults=()=>({baby:'',interval:180,alarmOn:true,askBurp:true,sound:true,haptics:true,onboarded:false,feeds:[],timer:{running:false,startedAt:0,acc:0,t0:0,side:null},dueOverride:0,firedFor:0,manual:10,alarmVol:.8,gender:'',pl:{id:'brahms',loop:true,vol:.7,timer:0,mine:[]},dia:{log:[],packs:[],kind:'x',active:''}});
+const defaults=()=>({baby:'',interval:180,alarmOn:true,askBurp:true,ml:90,sound:true,haptics:true,onboarded:false,feeds:[],timer:{running:false,startedAt:0,acc:0,t0:0,side:null},dueOverride:0,firedFor:0,manual:10,alarmVol:.8,gender:'',pl:{id:'brahms',loop:true,vol:.7,timer:0,mine:[]},dia:{log:[],packs:[],kind:'x',active:''}});
 function load(){
   try{const j=JSON.parse(localStorage.getItem(KEY)||'null');
     if(j&&typeof j==='object'){const d=Object.assign(defaults(),j);d.timer=Object.assign(defaults().timer,j.timer||{});if(!Array.isArray(d.feeds))d.feeds=[];d.pl=Object.assign(defaults().pl,j.pl||{});if(!Array.isArray(d.pl.mine))d.pl.mine=[];d.dia=Object.assign(defaults().dia,j.dia||{});if(!Array.isArray(d.dia.log))d.dia.log=[];if(!Array.isArray(d.dia.packs))d.dia.packs=[];return d;}
@@ -878,8 +910,10 @@ const fmtDur=s=>s<60?`${s} s`:fmtMin(s/60);
 const fmtHM=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(r?`${h}<small>h</small> ${p2(r)}<small>min</small>`:`${h}<small>h</small>`):`${r}<small>min</small>`;};
 const ago=ts=>{const m=Math.floor((Date.now()-ts)/60000);return m<1?'agora':m<60?`há ${m} min`:`há ${Math.floor(m/60)} h${m%60?' '+p2(m%60):''}`;};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const SIDE={L:'Seio esquerdo',R:'Seio direito'};
-const SIDE_C={L:'Esquerdo',R:'Direito'};
+const SIDE={L:'Seio esquerdo',R:'Seio direito',B:'Mamadeira'};
+const SIDE_C={L:'Esquerdo',R:'Direito',B:'Mamadeira'};
+const feedName=f=>f.side==='B'?`Mamadeira${f.ml?` · ${f.ml} ml`:''}`:SIDE[f.side];
+const sideVar=s=>s==='L'?'var(--sL)':s==='B'?'var(--sB)':'var(--sR)';
 const DROP='<path d="M0 -7.500C3.800 -3 6 .2 6 3.300A6 6 0 0 1 -6 3.300C-6 .2 -3.800 -3 0 -7.500z" style="fill:var(--hi)"/>';
 const BELL='<path d="M-5 3v-3.500a5 5 0 0 1 10 0V3l1.200 1.700h-12.400zM-1.800 7a1.800 1.800 0 0 0 3.600 0" fill="none" stroke="#ff9d6a" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>';
 
@@ -1036,11 +1070,13 @@ function confirmSheet(title,text,okLabel,onOk){
 const feedsSorted=()=>D.feeds.slice().sort((a,b)=>a.start-b.start);
 const lastFeed=()=>{let l=null;for(const f of D.feeds)if(!l||f.start>l.start)l=f;return l;};
 const lastOn=s=>{let l=null;for(const f of D.feeds)if(f.side===s&&(!l||f.start>l.start))l=f;return l;};
-const sugg=()=>{const l=lastFeed();return l?(l.side==='L'?'R':'L'):'L';};
+const lastBreast=()=>{let l=null;for(const f of D.feeds)if(f.side!=='B'&&(!l||f.start>l.start))l=f;return l;};
+const sugg=()=>{const l=lastBreast();return l?(l.side==='L'?'R':'L'):'L';};
 function nextInfo(){const l=lastFeed();if(!l)return null;return{last:l,due:D.dueOverride||l.start+D.interval*60000,side:sugg()};}
-function byDay(){const m=new Map();for(const f of D.feeds){const k=sod(f.start);let o=m.get(k);if(!o){o={L:0,R:0,n:0};m.set(k,o);}o[f.side]+=f.dur;o.n++;}return m;}
+function byDay(){const m=new Map();for(const f of D.feeds){const k=sod(f.start);let o=m.get(k);if(!o){o={L:0,R:0,B:0,ml:0,nb:0,n:0};m.set(k,o);}o[f.side]+=f.dur;if(f.side==='B'){o.ml+=f.ml||0;o.nb++;}o.n++;}return m;}
 function addFeed(start,dur,side,burp){
   const f={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),start,dur,side};
+  if(side==='B')f.ml=D.ml||90;
   if(typeof burp==='boolean')f.burp=burp;
   D.feeds.push(f);D.dueOverride=0;D.firedFor=0;save();return f;
 }
@@ -1050,7 +1086,7 @@ function deleteFeed(id){
   toast('Mamada excluída',()=>{D.feeds.push(f);save();haptic('light');renderAll();});
 }
 function muralHTML(list,o={}){
-  return list.slice().sort((a,b)=>b.start-a.start).map((f,i)=>`<div class="mi ${f.side}${f.id===o.newId?' new':''}" data-id="${f.id}" style="--i:${i}"><span class="mdot"></span><button class="mmain" aria-label="${SIDE[f.side]}, ${clock(f.start)}, ${fmtDur(f.dur)}"><div class="mt"><b>${clock(f.start)}</b><span>${SIDE[f.side]}${f.burp===true?' · arrotou':f.burp===false?' · não arrotou':''}</span></div><div class="md"><b>${fmtDur(f.dur)}</b><span ${o.ago?`data-ago="${f.start+f.dur*1000}"`:''}>${o.ago?ago(f.start+f.dur*1000):'até '+clock(f.start+f.dur*1000)}</span></div></button><div class="mmore"><button class="del">Excluir mamada</button></div></div>`).join('');
+  return list.slice().sort((a,b)=>b.start-a.start).map((f,i)=>`<div class="mi ${f.side}${f.id===o.newId?' new':''}" data-id="${f.id}" style="--i:${i}"><span class="mdot"></span><button class="mmain" aria-label="${feedName(f)}, ${clock(f.start)} às ${clock(f.start+f.dur*1000)}, ${fmtDur(f.dur)}"><div class="mt"><b>${clock(f.start)} – ${clock(f.start+f.dur*1000)}</b><span>${feedName(f)}${f.burp===true?' · arrotou':f.burp===false?' · não arrotou':''}</span></div><div class="md"><b>${fmtDur(f.dur)}</b><span ${o.ago?`data-ago="${f.start+f.dur*1000}"`:''}>${o.ago?ago(f.start+f.dur*1000):''}</span></div></button><div class="mmore"><button class="del">Excluir mamada</button></div></div>`).join('');
 }
 const EMPTY_I='<svg viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></svg>';
 document.addEventListener('click',e=>{
@@ -1065,22 +1101,29 @@ let pendBurp=null,mode='timer',sideSel=null,manSide=null,msC=null,meC=null,lastM
 const timerActive=()=>D.timer.running||D.timer.acc>0;
 const elapsedMs=()=>D.timer.acc+(D.timer.running?Date.now()-D.timer.startedAt:0);
 const manWhileTimer=()=>mode==='manual'&&timerActive();
-const curSide=()=>manWhileTimer()?(manSide||sugg()):(sideSel||(timerActive()&&D.timer.side)||sugg());
+let kindSel=(D.timer.acc>0||D.timer.running)&&D.timer.side==='B'?'bottle':'breast';
+const curSide=()=>kindSel==='bottle'?'B':manWhileTimer()?(manSide||sugg()):(sideSel||(timerActive()&&D.timer.side)||sugg());
 const fd=makeDial($('#feedDial'),{total:60,step:1,min:1,max:60,ticks:60,major:5,value:D.manual,icon:DROP,readonly:true,
   labels:[{t:'0',deg:0},{t:'15',deg:90},{t:'30',deg:180},{t:'45',deg:270}],
   onStart:()=>haptic('soft'),onLimit:()=>haptic('medium'),onEnd:()=>haptic('light'),
   onChange:v=>{D.manual=v;msC=null;save();fd.bump();haptic(v%5===0?'select':'tick');renderCenter();updateManualStart();}});
 const hmsStr=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?`${h}:${p2(m)}:${p2(r)}`:`${p2(m)}:${p2(r)}`;};
 function renderCenter(){
-  const sl=SIDE[curSide()];
+  const sl=curSide()==='B'?`Mamadeira · ${D.ml} ml`:SIDE[curSide()];
+  const tr=$('#tRange');let tx='',dim=false;
+  if(mode==='timer'){
+    if(timerActive()){const t0=D.timer.t0||Date.now()-elapsedMs();tx=`${clock(t0)} → ${D.timer.running?'agora':'pausado'}`;}
+    else{const lf=lastFeed();if(lf){tx=`Última ${clock(lf.start)} – ${clock(lf.start+lf.dur*1000)}`;dim=true;}}
+  }else if(manOk()){tx=`${clock(getS())} → ${clock(getE())}`;}
+  if(tr){if(tr.textContent!==tx)tr.textContent=tx;tr.classList.toggle('dim',dim);}
   if(mode==='timer'){const e=elapsedMs();fd.center(D.timer.running?'Mamando':e>0?'Pausado':'Pronto',hmsStr(e),sl,e>=3600000);}
   else fd.center('Duração',manOk()?`${manDur()}<small>min</small>`:'--',sl,false);
 }
 function applySideColors(){
   const s=curSide(),h=$('#feedDial');
-  fd.colors(s==='L'?'#7c66e6':'#ff8f6b',s==='L'?'#b9a8ff':'#ffb48f',s==='L'?'#f4a6d8':'#ff7a9a');
-  h.style.setProperty('--hc',s==='L'?'#cbbfff':'#ffd9a0');h.style.setProperty('--hi',s==='L'?'#6f58e6':'#ee7a4c');
-  $('#ctrlT').classList.toggle('R',s==='R');
+  const P={L:['#7c66e6','#b9a8ff','#f4a6d8','#cbbfff','#6f58e6'],R:['#ff8f6b','#ffb48f','#ff7a9a','#ffd9a0','#ee7a4c'],B:['#2fb5a3','#7fe3d0','#a6f0e6','#b8f3ea','#1f9d8d']}[s];
+  fd.colors(P[0],P[1],P[2]);h.style.setProperty('--hc',P[3]);h.style.setProperty('--hi',P[4]);
+  $('#ctrlT').classList.toggle('R',s==='R');$('#ctrlT').classList.toggle('B',s==='B');
 }
 
 /* Arrotou? Sim / Não */
@@ -1098,13 +1141,40 @@ $('#burp').addEventListener('click',e=>{
   else{const lf=lastFeed();if(!lf)return;lf.burp=lf.burp===v?undefined:v;if(lf.burp===undefined)delete lf.burp;save();renderMural();}
   renderBurp();
 });
+/* Peito x Mamadeira */
+const clampMl=v=>Math.max(5,Math.min(400,Math.round(v)||D.ml||90));
+function renderBottle(){
+  const bot=kindSel==='bottle';
+  $('#mlIn').value!==String(D.ml)&&document.activeElement!==$('#mlIn')&&($('#mlIn').value=D.ml);
+  $$('#mlChips button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===D.ml));
+  $('#bMilk').style.transform=`scaleY(${Math.min(1,D.ml/240).toFixed(3)})`;
+  const lb=D.feeds.filter(f=>f.side==='B').sort((a,b)=>b.start-a.start)[0];
+  $('#mlLast').textContent=lb?`Última mamadeira: ${clock(lb.start)} · ${lb.ml||'?'} ml`:'Ainda sem mamadeira registrada';
+}
+function renderKind(){
+  const bot=kindSel==='bottle';
+  $('#sides').hidden=bot;$('#bottle').hidden=!bot;$('#scT').textContent=bot?'Quantos ml?':'Qual seio?';
+  $$('#kindSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.k==='bottle')===bot));
+  if(bot)renderBottle();
+}
+$('#kindSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const k=b.dataset.k==='bottle'?'bottle':'breast';if(k===kindSel){haptic('soft');return;}
+  kindSel=k;manSide=null;if(timerActive()){D.timer.side=curSide();save();}
+  haptic('select',true);snd('pop');renderSides();renderNext();
+});
+function setMl(v,fromInput){D.ml=clampMl(v);save();haptic('tick');if(!fromInput)$('#mlIn').value=D.ml;renderBottle();renderCenter();}
+$('#mlM').addEventListener('click',()=>setMl(D.ml-10));$('#mlP').addEventListener('click',()=>setMl(D.ml+10));
+$('#mlChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMl(+b.dataset.v);});
+$('#mlIn').addEventListener('focus',e=>e.target.select());
+$('#mlIn').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,3);const v=parseInt(e.target.value,10);if(v>=5&&v<=400){D.ml=v;save();renderBottle();renderCenter();}});
+$('#mlIn').addEventListener('blur',e=>{e.target.value=D.ml;});
 function renderSides(){
   const cs=curSide(),sg=sugg();
   $$('.side').forEach(b=>{
     const s=b.dataset.s;b.classList.toggle('sel',s===cs);b.classList.toggle('isnext',s===sg);b.classList.toggle('run',D.timer.running&&mode==='timer');
     const lf=lastOn(s);$('small',b).textContent=lf?`${clock(lf.start)} · ${fmtDur(lf.dur)}`:'Ainda sem registro';
   });
-  applySideColors();renderCenter();updateFill();renderBurp();
+  renderKind();applySideColors();renderCenter();updateFill();renderBurp();
 }
 
 /* Enchimento dos seios: esvazia mamando, enche descansando */
@@ -1137,7 +1207,7 @@ $('#sides').addEventListener('click',e=>{
 });
 function renderNext(){
   const n=nextInfo(),pill=$('#nextpill');
-  if(timerActive()){$('#npA').textContent='Mamada em andamento';$('#npB').textContent=SIDE[curSide()];$('#npD').style.display='';$('#npD').style.setProperty('--c',curSide()==='L'?'var(--sL)':'var(--sR)');pill.classList.remove('late');return;}
+  if(timerActive()){$('#npA').textContent='Mamada em andamento';$('#npB').textContent=curSide()==='B'?`Mamadeira · ${D.ml} ml`:SIDE[curSide()];$('#npD').style.display='';$('#npD').style.setProperty('--c',sideVar(curSide()));pill.classList.remove('late');return;}
   if(!n){$('#npA').textContent='Sem mamadas ainda';$('#npB').textContent='Registre a primeira para ver a próxima';pill.classList.remove('late');$('#npBar').style.width='0';$('#npD').style.display='none';return;}
   $('#npD').style.display='';
   const now=Date.now(),rem=n.due-now,late=rem<0;
@@ -1250,7 +1320,7 @@ $('#bSave').addEventListener('click',async()=>{
 function flyToMural(fromEl,text,side){
   return new Promise(res=>{
     const ar=app.getBoundingClientRect(),fr=fromEl.getBoundingClientRect(),dest=$('#mlist').getBoundingClientRect();
-    const c=document.createElement('span');c.className='chip fly';c.style.setProperty('--c',side==='L'?'var(--sL)':'var(--sR)');c.innerHTML=`<i></i>${text}`;app.appendChild(c);
+    const c=document.createElement('span');c.className='chip fly';c.style.setProperty('--c',sideVar(side));c.innerHTML=`<i></i>${text}`;app.appendChild(c);
     const cw=c.offsetWidth;
     const sx=(fr.left+fr.width/2-ar.left)/scale-cw/2,sy=(fr.top+fr.height/2-ar.top)/scale-15;
     const tx=48,ty=Math.min((dest.top-ar.top)/scale+14,ar.height/scale-150);
@@ -1271,7 +1341,7 @@ async function commit(f,fromEl){
 }
 function askBurp(f){
   const set=v=>{if(v===null){closeSheet();return;}f.burp=v;save();haptic('success');closeSheet();renderMural();renderBurp();};
-  openSheet(`<h3>O bebê arrotou?</h3><p>${SIDE[f.side]} · ${fmtDur(f.dur)}</p>
+  openSheet(`<h3>O bebê arrotou?</h3><p>${feedName(f)} · ${fmtDur(f.dur)}</p>
     <div class="askb"><button class="btn" id="abY"><span class="lbl">Sim</span></button><button class="btn ghost" id="abN"><span class="lbl">Não</span></button></div>
     <button class="link" id="abX">Agora não</button>`,c=>{
     $('#abY',c).onclick=()=>set(true);$('#abN',c).onclick=()=>set(false);$('#abX',c).onclick=()=>set(null);
@@ -1297,7 +1367,7 @@ function renderDayList(){
   const d=H.sel,list=D.feeds.filter(f=>sod(f.start)===d),tot=list.reduce((a,f)=>a+f.dur,0);
   $('#dayTitle').textContent=dayLabel(d);
   const bk=list.filter(f=>typeof f.burp==='boolean'),by=bk.filter(f=>f.burp).length;
-  $('#dayTot').textContent=list.length?`${list.length} mamada${list.length>1?'s':''} · ${fmtMin(tot/60)}${bk.length?` · arrotou ${by}/${bk.length}`:''}`:'';
+  $('#dayTot').textContent=list.length?`${list.length} mamada${list.length>1?'s':''} · ${fmtMin(tot/60)}${bk.length?` · arrotou ${by}/${bk.length}`:''}${list.some(f=>f.side==='B')?` · ${list.reduce((a,f)=>a+(f.side==='B'?f.ml||0:0),0)} ml`:''}`:'';
   $('#dayList').style.paddingLeft=list.length?'':'0';
   $('#dayList').innerHTML=list.length?muralHTML(list,{ago:d===sod(Date.now())}):(D.feeds.length?`<div class="empty">${EMPTY_I}<b>Sem mamadas neste dia</b>Toque em outro dia para ver o mural.</div>`:`<div class="empty">${EMPTY_I}<b>Ainda não há registros</b>Registre mamadas na aba Hoje ou veja como o histórico fica com dados de exemplo.<button class="btn sm" data-act="demo"><span class="lbl">Carregar dados de exemplo</span></button></div>`);
 }
@@ -1307,14 +1377,14 @@ function ensureSel(first,last,today){
 function renderWeek(bd,anim){
   const today=sod(Date.now()),ws=weekStart(H.anchor),days=[...Array(7)].map((_,i)=>addDays(ws,i));
   ensureSel(days[0],days[6],today);
-  const tot=days.map(d=>bd.get(d)||{L:0,R:0,n:0}),mins=tot.map(o=>(o.L+o.R)/60);
+  const tot=days.map(d=>bd.get(d)||{L:0,R:0,B:0,ml:0,nb:0,n:0}),mins=tot.map(o=>(o.L+o.R+o.B)/60);
   const sum=mins.reduce((a,b)=>a+b,0),cnt=tot.reduce((a,o)=>a+o.n,0);
   const mx=Math.max(60,Math.ceil(Math.max(...mins)/60)*60);
   tiles($('#wTiles'),[{l:'Total na semana',v:sum,f:v=>fmtHM(v)},{l:'Mamadas',v:cnt,f:v=>String(Math.round(v))},{l:'Média por mamada',v:cnt?sum/cnt:0,f:v=>`${Math.round(v)}<small>min</small>`}],anim);
   const PH=150,seg=s=>s>0?Math.max(3,s/60/mx*PH):0;
   $('#wPlot').innerHTML=[0,.5,1].map(f=>`<div class="gl" style="bottom:${f*100}%"><u>${Math.round(mx*f)}</u></div>`).join('')+'<div class="cols">'+days.map((d,i)=>{
-    const o=tot[i],hL=seg(o.L),hR=seg(o.R);
-    return`<button class="col${d===H.sel?' sel':''}" data-d="${d}" aria-label="${DOWL[i]}: ${fmtMin(mins[i])}"><span class="val">${Math.round(mins[i])}</span><div class="bar">${hL?`<i class="L" style="--i:${i}" data-h="${hL}"></i>`:''}${hR?`<i class="R" style="--i:${i}" data-h="${hR}"></i>`:''}</div></button>`;}).join('')+'</div>';
+    const o=tot[i],hL=seg(o.L),hR=seg(o.R),hB=seg(o.B);
+    return`<button class="col${d===H.sel?' sel':''}" data-d="${d}" aria-label="${DOWL[i]}: ${fmtMin(mins[i])}"><span class="val">${Math.round(mins[i])}</span><div class="bar">${hL?`<i class="L" style="--i:${i}" data-h="${hL}"></i>`:''}${hR?`<i class="R" style="--i:${i}" data-h="${hR}"></i>`:''}${hB?`<i class="B" style="--i:${i}" data-h="${hB}"></i>`:''}</div></button>`;}).join('')+'</div>';
   $('#wLabs').innerHTML=days.map((d,i)=>`<button data-d="${d}" class="${d===H.sel?'sel':''}${d>today?' fut':''}">${DOW[i]}<br>${new Date(d).getDate()}${bdDot(d)}</button>`).join('');
   const grow=()=>$$('#wPlot .bar i').forEach(i=>{i.style.height=i.dataset.h+'px';});
   if(anim)requestAnimationFrame(()=>requestAnimationFrame(grow));else{$$('#wPlot .bar i').forEach(i=>{i.style.transition='none';});grow();}
@@ -1322,7 +1392,7 @@ function renderWeek(bd,anim){
   $('#hLbl').textContent=`${d0.getDate()} ${MESC[d0.getMonth()]} – ${d6.getDate()} ${MESC[d6.getMonth()]}`;
   $('#hSub').textContent=ws===weekStart(today)?'Esta semana':String(d6.getFullYear());
   $('#hNext').disabled=addDays(ws,7)>today;
-  H.rows=days.map((d,i)=>({k:`${DOW[i]} ${new Date(d).getDate()}`,L:tot[i].L,R:tot[i].R,n:tot[i].n}));
+  H.rows=days.map((d,i)=>({k:`${DOW[i]} ${new Date(d).getDate()}`,L:tot[i].L,R:tot[i].R,B:tot[i].B,n:tot[i].n}));$('#lgB').style.display=tot.some(o=>o.B)?'':'none';
 }
 let mPts=[],mGeo=null;
 const smooth=p=>{let d=`M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;for(let i=1;i<p.length;i++){const[x0,y0]=p[i-1],[x1,y1]=p[i],cx=(x0+x1)/2;d+=` C${cx.toFixed(1)} ${y0.toFixed(1)} ${cx.toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;}return d;};
@@ -1331,7 +1401,7 @@ function renderMonth(bd,anim){
   const n=new Date(y,m+1,0).getDate(),lead=new Date(y,m,1).getDay(),ts=i=>new Date(y,m,i).getTime();
   ensureSel(ts(1),ts(n),today);
   const mins=[],o=[];let sum=0,L=0,R=0,cnt=0;
-  for(let i=1;i<=n;i++){const x=bd.get(ts(i));o.push(x);const mm=x?(x.L+x.R)/60:0;mins.push(mm);sum+=mm;if(x){L+=x.L;R+=x.R;cnt+=x.n;}}
+  for(let i=1;i<=n;i++){const x=bd.get(ts(i));o.push(x);const mm=x?(x.L+x.R+x.B)/60:0;mins.push(mm);sum+=mm;if(x){L+=x.L;R+=x.R;cnt+=x.n;}}
   const maxD=Math.max(60,...mins);
   const cur=y===new Date(today).getFullYear()&&m===new Date(today).getMonth();
   const elapsed=cur?new Date(today).getDate():n;
@@ -1359,11 +1429,11 @@ function renderMonth(bd,anim){
   $('#mSplitL').innerHTML=`<span>Esquerdo ${tt?pL+'%':'—'}</span><span>Direito ${tt?pR+'%':'—'}</span>`;
   $('#hLbl').textContent=cap(MES[m]);$('#hSub').textContent=String(y);
   const nowD=new Date(today);$('#hNext').disabled=(y>nowD.getFullYear())||(y===nowD.getFullYear()&&m>=nowD.getMonth());
-  H.rows=Array.from({length:n},(_,i)=>({k:`${i+1} ${MESC[m]}`,L:o[i]?o[i].L:0,R:o[i]?o[i].R:0,n:o[i]?o[i].n:0})).filter(r=>r.n);
+  H.rows=Array.from({length:n},(_,i)=>({k:`${i+1} ${MESC[m]}`,L:o[i]?o[i].L:0,R:o[i]?o[i].R:0,B:o[i]?o[i].B:0,n:o[i]?o[i].n:0})).filter(r=>r.n);
 }
 function renderTable(){
   $('#tblBtn').textContent=H.tbl?'Ocultar tabela':'Ver como tabela';
-  $('#tblBox').innerHTML=H.tbl?`<table class="tbl"><thead><tr><th>Dia</th><th>Esq.</th><th>Dir.</th><th>Total</th><th>Mamadas</th></tr></thead><tbody>${(H.rows||[]).map(r=>`<tr><td>${r.k}</td><td>${fmtMin(r.L/60)}</td><td>${fmtMin(r.R/60)}</td><td>${fmtMin((r.L+r.R)/60)}</td><td>${r.n}</td></tr>`).join('')||'<tr><td colspan="5">Sem dados no período</td></tr>'}</tbody></table>`:'';
+  $('#tblBox').innerHTML=H.tbl?`<table class="tbl"><thead><tr><th>Dia</th><th>Esq.</th><th>Dir.</th><th>Total</th><th>Mamadas</th></tr></thead><tbody>${(H.rows||[]).map(r=>`<tr><td>${r.k}</td><td>${fmtMin(r.L/60)}</td><td>${fmtMin(r.R/60)}</td><td>${fmtMin((r.L+r.R+(r.B||0))/60)}</td><td>${r.n}</td></tr>`).join('')||'<tr><td colspan="5">Sem dados no período</td></tr>'}</tbody></table>`:'';
 }
 let histBuilt=false;
 function renderHist(anim=true){
@@ -1376,6 +1446,8 @@ function renderBurpSum(){
   const a=H.range==='week'?weekStart(H.anchor):new Date(new Date(H.anchor).getFullYear(),new Date(H.anchor).getMonth(),1).getTime();
   const b=H.range==='week'?addDays(a,7):new Date(new Date(H.anchor).getFullYear(),new Date(H.anchor).getMonth()+1,1).getTime();
   const l=D.feeds.filter(f=>f.start>=a&&f.start<b&&typeof f.burp==='boolean'),y=l.filter(f=>f.burp).length,el=$('#hBurp');
+  const bl=D.feeds.filter(f=>f.start>=a&&f.start<b&&f.side==='B'),ml=bl.reduce((q,f)=>q+(f.ml||0),0),eM=$('#hMl');
+  if(bl.length){eM.style.display='';eM.innerHTML=`<b>Mamadeira</b> ${ml} ml em ${bl.length} mamada${bl.length>1?'s':''} · média ${Math.round(ml/bl.length)} ml`;}else eM.style.display='none';
   if(!l.length){el.style.display='none';return;}
   el.style.display='';el.innerHTML=`<b>Arrotou</b> em ${y} de ${l.length} mamada${l.length>1?'s':''} registrada${l.length>1?'s':''} <span class="bdl"><i class="bd y"></i>arrotou<i class="bd n"></i>não<i class="bd m"></i>misto</span><i class="pb" style="--p:${Math.round(y/l.length*100)}%"></i>`;
 }
@@ -1401,8 +1473,8 @@ function pickDay(d){
 const tip=$('#wTip');
 $('#wPlot').addEventListener('pointerover',e=>{
   const c=e.target.closest('.col');if(!c)return;
-  const d=+c.dataset.d,o=byDay().get(d)||{L:0,R:0,n:0},box=$('#wPlot').parentElement.getBoundingClientRect(),cr=c.getBoundingClientRect(),pr=$('#wPlot').getBoundingClientRect();
-  const dd=new Date(d);tip.innerHTML=`<b>${DOW[dd.getDay()]}, ${dd.getDate()} ${MESC[dd.getMonth()]}</b><br>Esq. ${fmtMin(o.L/60)} · Dir. ${fmtMin(o.R/60)}<br>${o.n} mamada${o.n===1?'':'s'}`;
+  const d=+c.dataset.d,o=byDay().get(d)||{L:0,R:0,B:0,ml:0,nb:0,n:0},box=$('#wPlot').parentElement.getBoundingClientRect(),cr=c.getBoundingClientRect(),pr=$('#wPlot').getBoundingClientRect();
+  const dd=new Date(d);tip.innerHTML=`<b>${DOW[dd.getDay()]}, ${dd.getDate()} ${MESC[dd.getMonth()]}</b><br>Esq. ${fmtMin(o.L/60)} · Dir. ${fmtMin(o.R/60)}${o.nb?`<br>Mamadeira ${o.ml} ml`:''}<br>${o.n} mamada${o.n===1?'':'s'}`;
   const sc=box.width/$('#wPlot').parentElement.offsetWidth||1;
   tip.style.left=clamp((cr.left+cr.width/2-box.left)/sc,70,$('#wPlot').parentElement.offsetWidth-70)+'px';tip.style.top=Math.max(40,(pr.top-box.top)/sc+8)+'px';tip.classList.add('on');
 });
@@ -1524,8 +1596,8 @@ function demoFlow(){
 }
 $('#setDemo').addEventListener('click',demoFlow);
 $('#setCsv').addEventListener('click',()=>{
-  const rows=['data,inicio,fim,seio,duracao_min,arrotou'];
-  feedsSorted().forEach(f=>{const d=new Date(f.start);rows.push(`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())},${clock(f.start)},${clock(f.start+f.dur*1000)},${f.side==='L'?'esquerdo':'direito'},${(f.dur/60).toFixed(1)},${f.burp===true?'sim':f.burp===false?'nao':''}`);});
+  const rows=['data,inicio,fim,seio,duracao_min,arrotou,ml'];
+  feedsSorted().forEach(f=>{const d=new Date(f.start);rows.push(`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())},${clock(f.start)},${clock(f.start+f.dur*1000)},${f.side==='L'?'esquerdo':f.side==='B'?'mamadeira':'direito'},${(f.dur/60).toFixed(1)},${f.burp===true?'sim':f.burp===false?'nao':''},${f.side==='B'?f.ml||'':''}`);});
   download('mimo-mamadas.csv','text/csv;charset=utf-8','﻿'+rows.join('\n'));haptic('success');toast('Arquivo CSV criado');
 });
 $('#setClear').addEventListener('click',()=>confirmSheet('Apagar tudo?','Todos os registros de mamadas deste aparelho serão removidos. Isso não pode ser desfeito.','Apagar registros',()=>{
@@ -2154,17 +2226,19 @@ alShow();
 /* ================= Editar mamada (toque no mural) ================= */
 function editFeed(id){
   const f=D.feeds.find(x=>x.id===id);if(!f)return;
-  const orig={side:f.side,start:f.start,dur:f.dur,burp:f.burp};let side=f.side,burp=typeof f.burp==='boolean'?f.burp:null;
-  openSheet(`<h3>Editar mamada</h3><p>${SIDE[f.side]} · ${fmtDur(f.dur)}</p>
-    <div class="sidesel" id="efSide"><button type="button" data-s="L" class="${side==='L'?'sel':''}">Esquerdo</button><button type="button" data-s="R" class="${side==='R'?'sel':''}">Direito</button></div>
+  const orig={side:f.side,start:f.start,dur:f.dur,burp:f.burp,ml:f.ml};let ml=f.ml||D.ml||90;let side=f.side,burp=typeof f.burp==='boolean'?f.burp:null;
+  openSheet(`<h3>Editar mamada</h3><p>${feedName(f)} · ${fmtDur(f.dur)}</p>
+    <div class="sidesel s3" id="efSide"><button type="button" data-s="L" class="${side==='L'?'sel':''}">Esquerdo</button><button type="button" data-s="R" class="${side==='R'?'sel':''}">Direito</button><button type="button" data-s="B" class="${side==='B'?'sel':''}">Mamadeira</button></div>
     <div class="sidesel" id="efBurp" style="margin-top:-4px"><button type="button" data-b="1" class="${burp===true?'sel':''}">Arrotou</button><button type="button" data-b="0" class="${burp===false?'sel':''}">Não arrotou</button></div>
     <div class="rows" style="margin:0 0 12px">
       <label class="row"><span class="t">Começou às</span><input id="efStart" inputmode="numeric" maxlength="5" autocomplete="off" value="${clock(f.start)}"></label>
+      <label class="row" id="efMlRow" style="${side==='B'?'':'display:none'}"><span class="t">Quantidade (ml)</span><input id="efMl" inputmode="numeric" maxlength="3" autocomplete="off" value="${ml}"></label>
       <label class="row"><span class="t">Duração (min)</span><input id="efDur" inputmode="numeric" maxlength="3" autocomplete="off" value="${Math.max(1,Math.round(f.dur/60))}"></label>
     </div>
     <button class="btn" id="efOk"><span class="lbl">Salvar</span></button>
     <button class="link" id="efDel" style="color:#ff8f9a">Excluir mamada</button><button class="link" id="efNo">Cancelar</button>`,c=>{
-    $('#efSide',c).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;side=b.dataset.s;haptic('select');$$('#efSide button',c).forEach(x=>x.classList.toggle('sel',x===b));});
+    $('#efSide',c).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;side=b.dataset.s;haptic('select');$$('#efSide button',c).forEach(x=>x.classList.toggle('sel',x===b));$('#efMlRow',c).style.display=side==='B'?'':'none';});
+    $('#efMl',c).addEventListener('focus',e=>e.target.select());
     $('#efBurp',c).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.b==='1';burp=burp===v?null:v;haptic('select');$$('#efBurp button',c).forEach(x=>x.classList.toggle('sel',burp!==null&&(x.dataset.b==='1')===burp));});
     const st=$('#efStart',c);st.addEventListener('input',()=>{st.value=fmtIn(st.value);});st.addEventListener('focus',()=>st.select());
     $('#efDur',c).addEventListener('focus',e=>e.target.select());
@@ -2174,9 +2248,11 @@ function editFeed(id){
       const t=parseIn(st.value),dm=parseInt($('#efDur',c).value,10);
       if(!t){haptic('medium');toast('Digite um horário válido (ex.: 0320)');return;}
       if(!(dm>=1&&dm<=180)){haptic('medium');toast('A duração deve ficar entre 1 e 180 minutos');return;}
+      const mlv=parseInt($('#efMl',c).value,10);
+      if(side==='B'&&!(mlv>=5&&mlv<=400)){haptic('medium');toast('Informe a quantidade entre 5 e 400 ml');return;}
       const[h,m]=t.split(':'),d=new Date(orig.start);d.setHours(+h,+m,0,0);
-      f.side=side;f.start=d.getTime();f.dur=dm*60;if(burp===null)delete f.burp;else f.burp=burp;save();closeSheet();haptic('success');renderAll();
-      toast(side!==orig.side?`Corrigido: ${SIDE[side].toLowerCase()}`:'Mamada atualizada',()=>{f.side=orig.side;f.start=orig.start;f.dur=orig.dur;if(orig.burp===undefined)delete f.burp;else f.burp=orig.burp;save();haptic('light');renderAll();});
+      f.side=side;f.start=d.getTime();f.dur=dm*60;if(side==='B')f.ml=mlv;else delete f.ml;if(burp===null)delete f.burp;else f.burp=burp;save();closeSheet();haptic('success');renderAll();
+      toast(side!==orig.side?`Corrigido: ${SIDE[side].toLowerCase()}`:'Mamada atualizada',()=>{f.side=orig.side;f.start=orig.start;f.dur=orig.dur;if(orig.ml===undefined)delete f.ml;else f.ml=orig.ml;if(orig.burp===undefined)delete f.burp;else f.burp=orig.burp;save();haptic('light');renderAll();});
     };
   });
 }
