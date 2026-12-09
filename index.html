@@ -116,13 +116,13 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .bigin:focus{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.12)}
 
 /* ---------- tab bar ---------- */
-.tabbar{position:absolute;z-index:20;left:14px;right:14px;bottom:calc(var(--bot) - 6px);height:64px;border-radius:26px;background:rgba(26,17,62,.66);border:1px solid var(--glass-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(5,1fr);padding:5px;transform:translateY(130px);opacity:0;transition:transform .7s var(--ease),opacity .5s;pointer-events:none}
+.tabbar{position:absolute;z-index:20;left:14px;right:14px;bottom:calc(var(--bot) - 6px);height:64px;border-radius:26px;background:rgba(26,17,62,.66);border:1px solid var(--glass-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(6,1fr);padding:5px;transform:translateY(130px);opacity:0;transition:transform .7s var(--ease),opacity .5s;pointer-events:none}
 .app.tabs .tabbar{transform:none;opacity:1;pointer-events:auto}
 .tabbar button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;color:var(--fg-dim);transition:color .3s}
 .tabbar button.on{color:#fff}
 .tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--spring)}
 .tabbar button.on svg{transform:translateY(-1px) scale(1.12)}
-.tbind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5);border-radius:21px;background:rgba(255,255,255,.15);transition:transform .5s var(--spring)}
+.tbind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/6);border-radius:21px;background:rgba(255,255,255,.15);transition:transform .5s var(--spring)}
 
 /* ---------- header / next pill / segmented ---------- */
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -283,69 +283,6 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 .mllast{display:block;text-align:center;margin-top:10px;font-size:12px;color:var(--fg-dim)}
 .trange{position:absolute;left:2px;top:10px;height:32px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
 .trange.dim{color:var(--fg-dim);font-weight:500}
-/* ======== Home nova ======== */
-.hpad{display:flex;flex-direction:column;align-items:center;min-height:100%}
-.htop{align-self:stretch}
-.htop h1{font-size:30px}
-.hring{position:relative;width:min(84vw,330px);aspect-ratio:1;margin:10px auto 0;display:block}
-.hrsvg{width:100%;height:100%;overflow:visible}
-.hrbg,.hrfg{fill:none;stroke-width:26;stroke-linecap:round}
-.hrbg{stroke:rgba(255,255,255,.07)}
-.hrfg{stroke-dasharray:565.5;stroke-dashoffset:565.5;transition:stroke-dashoffset 1.1s var(--ease)}
-.hring.late .hrfg{stroke:#ffb18a}
-.hrdot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d2ff 60%,#a596ff);box-shadow:0 0 0 6px rgba(143,123,255,.18),0 6px 20px rgba(80,60,200,.5);transition:left 1.1s var(--ease),top 1.1s var(--ease);display:grid;place-items:center}
-.hrdot::after{content:"";width:14px;height:18px;background:#6f58e6;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;clip-path:path("M7 0C10 5 14 8 14 12a7 7 0 0 1-14 0C0 8 4 5 7 0z")}
-.hring.run .hrdot{animation:ping 1.8s ease-in-out infinite}
-.hrc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;padding-bottom:10px}
-.hrl{font-size:15px;color:var(--fg-dim);font-weight:500}
-.hrv{font-size:54px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05;color:#fff}
-.hrv small{font-size:26px;font-weight:600;margin:0 2px 0 3px;color:rgba(255,255,255,.85)}
-.hrs{font-size:13.5px;color:var(--fg-dim)}
-.hnext{margin-top:-28px;padding:8px 16px;border-radius:18px;font-size:13.5px;color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--glass-line);font-variant-numeric:tabular-nums}
-.hnext b{font-weight:700}
-.hnext.late{border-color:rgba(255,177,138,.5);color:#ffd2bd}
-.hnext:empty{visibility:hidden}
-.hquick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin-top:26px}
-.hquick button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:var(--fg-dim);font-weight:600}
-.hquick .ic3{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.1),rgba(255,255,255,.035));border:1px solid var(--glass-line);display:grid;place-items:center;transition:transform .35s var(--spring),box-shadow .3s}
-.hquick button:active .ic3{transform:scale(.9)}
-.hquick button.on .ic3{box-shadow:0 0 0 2.5px #ffcf8a,0 0 22px rgba(255,190,120,.45)}
-.hquick button.on span{color:#fff}
-.ic3 svg{width:40px;height:40px;overflow:visible}
-.hsum{margin-top:22px;font-size:13px;color:var(--fg-dim);text-align:center}
-.hsum b{color:var(--fg);font-weight:600}
-/* barra do cronômetro */
-.runbar{position:absolute;z-index:19;left:16px;right:16px;bottom:calc(var(--bot) + 66px);height:62px;border-radius:22px;background:rgba(48,38,96,.92);border:1px solid var(--glass-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;gap:4px;padding:0 8px 0 12px;transform:translateY(30px);opacity:0;pointer-events:none;transition:transform .5s var(--spring),opacity .3s}
-.app.tabs.running .runbar{transform:none;opacity:1;pointer-events:auto}
-.rbm{flex:1;display:flex;align-items:center;gap:10px;min-width:0;height:100%;text-align:left}
-.rbm .ic3{width:38px;height:38px;display:grid;place-items:center;flex:none}
-.rbm .ic3 svg{width:34px;height:34px}
-.rbw{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;flex:none}
-.rbm b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
-.rbm span{font-size:12px;color:var(--fg-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rbb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
-.rbb svg{width:24px;height:24px;fill:#fff}
-.rbb:active{transform:scale(.9)}
-/* + no meio da barra */
-.tabbar button.tplus i{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#c9beff,#8f7bff 55%,#6b55e6);box-shadow:0 6px 22px rgba(120,95,255,.55),inset 0 1px 0 rgba(255,255,255,.4);display:grid;place-items:center;transform:translateY(-6px);transition:transform .35s var(--spring)}
-.tabbar button.tplus:active i{transform:translateY(-6px) scale(.9)}
-.tabbar button.tplus svg{width:24px;height:24px;stroke:#fff;stroke-width:2.4}
-.tabbar button.tplus.on svg{transform:none}
-/* subpáginas */
-.subtop{display:flex;align-items:center;gap:12px;justify-content:flex-start!important}
-.subtop h1{font-size:26px;margin:0}
-.back{width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-line);display:grid;place-items:center;flex:none}
-.back svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.row .chev{margin-left:auto;font-size:22px;color:var(--fg-dim);line-height:1}
-/* grade do + */
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;margin:8px 0 10px}
-.pgrid button{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--fg)}
-.pgrid .ic3{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.11),rgba(255,255,255,.03));display:grid;place-items:center;transition:transform .35s var(--spring)}
-.pgrid .ic3 svg{width:48px;height:48px}
-.pgrid button:active .ic3{transform:scale(.9)}
-.pgrid button.soon{color:var(--fg-dim)}
-.pgrid button.soon .ic3{opacity:.55}
-.pgrid .tag{position:absolute;top:-4px;right:calc(50% - 46px);font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:3px 7px;border-radius:9px;background:rgba(255,255,255,.14);color:#fff}
 .askb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px;align-items:center}.askb .btn{margin:0!important;width:100%}
 .burp{display:flex;align-items:center;gap:8px;margin-top:12px;transition:opacity .3s}
 .burp.dim{opacity:.4}
@@ -690,41 +627,10 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
         </section>
 
         <!-- Hoje -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<radialGradient id="g3Br" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9e3ff"/><stop offset=".45" stop-color="#a895ff"/><stop offset="1" stop-color="#5b44d6"/></radialGradient>
-<radialGradient id="g3Ar" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd2e6"/><stop offset="1" stop-color="#d58ab9"/></radialGradient>
-<linearGradient id="g3Gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd9e8" stop-opacity=".85"/><stop offset="1" stop-color="#7d8aa8" stop-opacity=".75"/></linearGradient>
-<linearGradient id="g3Mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4f2"/></linearGradient>
-<radialGradient id="g3Nip" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffe6c4"/><stop offset="1" stop-color="#e7a873"/></radialGradient>
-<linearGradient id="g3Cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9adff"/><stop offset="1" stop-color="#6a55e8"/></linearGradient>
-<linearGradient id="g3Dp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b6ff"/><stop offset="1" stop-color="#8a5bd6"/></linearGradient>
-<radialGradient id="g3Mn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d6d0ff"/><stop offset="1" stop-color="#6c5cf0"/></radialGradient>
-<linearGradient id="g3Cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9c6ef"/></linearGradient>
-<linearGradient id="g3Tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff0de"/><stop offset="1" stop-color="#1f9d8d"/></linearGradient>
-<linearGradient id="g3Th" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6ccff"/><stop offset="1" stop-color="#7a66e6"/></linearGradient>
-<radialGradient id="g3Rd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb3a8"/><stop offset="1" stop-color="#ea4f5f"/></radialGradient>
-<linearGradient id="g3Md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f59a"/><stop offset="1" stop-color="#a8b83a"/></linearGradient>
-<linearGradient id="g3Nt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc9a8"/><stop offset="1" stop-color="#ef7a9c"/></linearGradient>
-<linearGradient id="gRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f7bff"/><stop offset="1" stop-color="#ffb18a"/></linearGradient>
-</defs></svg>
-        <section class="scr" id="s-main" aria-label="Hoje"><div class="pad hpad">
-          <header class="htop rise" style="--d:0"><div class="date cap" id="hmDate"></div><h1 id="hmName">Bebê</h1></header>
-          <button class="hring rise" id="hRing" style="--d:1" aria-label="Abrir mamada">
-            <svg viewBox="0 0 300 300" class="hrsvg"><path class="hrbg" d="M64.900 235.100A120 120 0 1 1 235.100 235.100"/><path class="hrfg" id="hrFg" d="M64.900 235.100A120 120 0 1 1 235.100 235.100" stroke="url(#gRing)"/></svg>
-            <span class="hrdot" id="hrDot"></span>
-            <span class="hrc"><span class="hrl" id="hrL">Última mamada há</span><b class="hrv" id="hrV">—</b><span class="hrs" id="hrS"></span></span>
-          </button>
-          <button class="hnext rise" id="hNext" style="--d:2"></button>
-          <div class="hquick rise" id="hQuick" style="--d:3">
-            <button data-q="breast"><i class="ic3"></i><span>Peito</span></button>
-            <button data-q="bottle"><i class="ic3"></i><span>Mamadeira</span></button>
-            <button data-q="diaper"><i class="ic3"></i><span>Fralda</span></button>
-            <button data-q="sons"><i class="ic3"></i><span>Sons</span></button>
-          </div>
-          <div class="hsum rise" id="hSum" style="--d:4"></div>
-        </div></section>
-        <section class="scr sub" id="s-home" aria-label="Mamada"><div class="pad">
-          <header class="top subtop rise" style="--d:0"><button class="back" data-back aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Mamada</h1><span class="date cap" id="today" hidden></span><span id="hello" hidden></span></header>
+        <section class="scr" id="s-home" aria-label="Hoje"><div class="pad">
+          <header class="top rise" style="--d:0">
+            <div><div class="date cap" id="today"></div><h1 id="hello">Bebê</h1></div>
+          </header>
           <div class="nextwrap rise" style="--d:1"><button class="nextpill" id="nextpill">
             <span class="ni"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></span>
             <span class="nt"><b id="npA">—</b><span id="npB"></span></span>
@@ -832,8 +738,8 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
         </div></section>
 
         <!-- Alarme -->
-        <section class="scr sub" id="s-alarm" aria-label="Alarme"><div class="pad">
-          <header class="top subtop rise" style="--d:0"><button class="back" data-back aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Próxima mamada</h1></header>
+        <section class="scr" id="s-alarm" aria-label="Alarme"><div class="pad">
+          <h1 class="rise" style="--d:0">Próxima mamada</h1>
           <div class="rise adial" style="--d:1"><div id="alarmDial"></div></div>
           <div class="rows rise" style="--d:2">
             <button class="row" id="alOn" role="switch" aria-checked="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></svg><span class="t">Avisar na hora da mamada</span><span class="sw"></span></button>
@@ -859,8 +765,6 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
             <button class="row" id="setAl" role="switch" aria-checked="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></svg><span class="t">Alarme da próxima mamada</span><span class="sw"></span></button>
             <button class="row" id="setSnd" role="switch" aria-checked="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span class="t">Sons</span><span class="sw"></span></button>
             <button class="row" id="setHap" role="switch" aria-checked="true"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/></svg><span class="t">Vibração</span><span class="sw"></span></button>
-            <button class="row" id="setGoAl"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></svg><span class="t">Alarme da próxima mamada</span><span class="chev">›</span></button>
-            <button class="row" id="setGoDia"><svg viewBox="0 0 24 24"><path d="M4 6h16v5c0 4.500-3 7-8 7s-8-2.500-8-7z"/><path d="M4 9.500h16"/></svg><span class="t">Fraldas e pacotes</span><span class="chev">›</span></button>
             <button class="row" id="setBurp" role="switch" aria-checked="true"><svg viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.800-7-6.500C5 10 9 6 12 3c3 3 7 7 7 11.500 0 3.700-3 6.500-7 6.500z"/></svg><span class="t">Perguntar se arrotou</span><span class="sw"></span></button>
           </div>
           <div class="grp rise" style="--d:2">Dados</div>
@@ -873,8 +777,8 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
           <p class="note rise" style="--d:4">Os dados ficam só neste aparelho (armazenamento local do navegador). Mimo v1.0</p>
         </div></section>
 
-        <section class="scr sub" id="s-dia" aria-label="Fraldas"><div class="pad">
-          <header class="top subtop rise" style="--d:0"><button class="back" data-back aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Fraldas</h1></header>
+        <section class="scr" id="s-dia" aria-label="Fraldas"><div class="pad">
+          <h1 class="rise" style="--d:0">Fraldas</h1>
           <div class="dhero rise" id="dHero" style="--d:1"></div>
           <div class="seg3 dkind rise" id="dKind" style="--d:2"><button data-k="x">Xixi</button><button data-k="c">Cocô</button><button data-k="xc">Os dois</button></div>
           <button class="btn rise" id="dAdd" style="--d:3;margin-top:14px"><span class="lbl">Trocou a fralda</span></button>
@@ -890,13 +794,13 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
           </div></div>
         </div></section>
 
-        <div class="runbar" id="runbar"><button class="rbm" id="rbOpen"><i class="ic3" id="rbIc"></i><svg class="rbw" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/></svg><b id="rbT">00:00</b><span id="rbS"></span></button><button class="rbb" id="rbPlay" aria-label="Pausar"><svg viewBox="0 0 24 24" id="rbPI"></svg></button><button class="rbb" id="rbStop" aria-label="Encerrar"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.500"/></svg></button></div>
         <nav class="tabbar" id="tabbar" aria-label="Navegação"><i class="tbind" id="tbind"></i>
-          <button data-t="main" class="on"><svg viewBox="0 0 24 24"><path d="M4 10.500 12 4l8 6.500V20h-5v-6h-6v6H4z"/></svg><span>Hoje</span></button>
-          <button data-t="sons" id="tbSons"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><span>Sons</span><i class="live"></i></button>
-          <button data-t="plus" class="tplus" aria-label="Registrar"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></button>
-          <button data-t="hist"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Histórico</span></button>
-          <button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Ajustes</span></button>
+          <button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M12 3.500c3.200 4 5.500 6.800 5.500 10a5.500 5.500 0 0 1-11 0c0-3.200 2.300-6 5.500-10z"/></svg>Hoje</button>
+          <button data-t="hist"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Histórico</button>
+          <button data-t="dia"><svg viewBox="0 0 24 24"><path d="M4 6h16v5c0 4.500-3 7-8 7s-8-2.500-8-7z"/><path d="M4 9.500h16"/></svg>Fraldas</button>
+          <button data-t="sons" id="tbSons"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>Sons<i class="live"></i></button>
+          <button data-t="alarm"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>Alarme</button>
+          <button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ajustes</button>
         </nav>
 
         <div class="sheet" id="sheet"><div class="sheet-bg" id="sheetBg"></div><div class="sheet-card" id="sheetCard"></div></div>
@@ -1139,7 +1043,7 @@ function fit(){
 }
 addEventListener('resize',fit);fit();
 function setBg(m){app.dataset.bg=m;if(!framed()){const bc=m==='light'?'#f5f2ee':'#2f1e63';document.body.style.backgroundColor=bc;document.documentElement.style.backgroundColor=bc;}}
-const MAIN=['main','sons','plus','hist','set'],SUB=['home','dia','alarm'];
+const MAIN=['home','hist','dia','sons','alarm','set'];
 let cur=null,gen=0;const ENTER={};
 async function go(id,fast){
   const my=++gen,prev=cur?$('#s-'+cur):null,next=$('#s-'+id);
@@ -1148,13 +1052,12 @@ async function go(id,fast){
   cur=id;next.classList.remove('out');next.scrollTop=0;void next.offsetWidth;next.classList.add('active');
   const isMain=MAIN.includes(id);
   app.classList.toggle('tabs',isMain);
-  setBg(id==='promise'?'light':(isMain||SUB.includes(id))?'main':'night');
+  setBg(id==='promise'?'light':isMain?'main':'night');
   const ti=MAIN.indexOf(id);
   if(ti>=0){$('#tbind').style.transform=`translateX(${ti*100}%)`;$$('#tabbar button').forEach((b,i)=>b.classList.toggle('on',i===ti));}
   ENTER[id]&&ENTER[id]();
 }
-$('#tabbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='plus'){haptic('medium');openPlus();return;}if(b.dataset.t===cur)return;haptic('select');go(b.dataset.t,true);});
-document.addEventListener('click',e=>{if(e.target.closest('[data-back]')){haptic('soft');go('main',true);}});
+$('#tabbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.t===cur)return;haptic('select');go(b.dataset.t,true);});
 
 /* ================= toast + sheet ================= */
 let toastT=0,toastUndo=null;
@@ -1355,80 +1258,6 @@ function renderHome(newId){
   renderNext();renderSides();renderMural(newId);updateManualStart();
 }
 ENTER.home=()=>{renderHome();};
-/* ================= HOME NOVA ================= */
-const IC={
-breast:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="56" rx="18" ry="4" fill="#000" opacity=".25"/><path d="M32 8c13 0 24 10 24 24S45 56 32 56 8 46 8 32 19 8 32 8z" fill="url(#g3Br)"/><circle cx="36" cy="35" r="9" fill="url(#g3Ar)" opacity=".9"/><circle cx="36" cy="35" r="3.6" fill="#f7b3d4"/><circle cx="34.8" cy="33.8" r="1.3" fill="#fff" opacity=".9"/><path d="M17 22c3-6 9-9 15-9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></svg>',
-bottle:'<svg viewBox="0 0 64 64"><g transform="rotate(-22 32 32)"><ellipse cx="32" cy="60" rx="12" ry="3" fill="#000" opacity=".22"/><path d="M32 3c-3.500 0-5 3-5 6v5h10V9c0-3-1.500-6-5-6z" fill="url(#g3Nip)"/><rect x="23" y="13" width="18" height="8" rx="3" fill="url(#g3Cap)"/><rect x="21" y="20" width="22" height="37" rx="8" fill="url(#g3Gl)"/><path d="M21 34h22v15a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z" fill="url(#g3Mk)"/><path d="M25 24v26" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/><path d="M37 30h4M37 38h4M37 46h4" stroke="#5b4fbf" stroke-width="1.6" opacity=".5"/></g></svg>',
-diaper:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="55" rx="17" ry="3.500" fill="#000" opacity=".22"/><path d="M8 17c8 3 40 3 48 0l-3 13c-3 2-7 4-11 8-2 3-3 8-3 12H25c0-4-1-9-3-12-4-4-8-6-11-8z" fill="url(#g3Dp)"/><path d="M8 17c8 3 40 3 48 0l-1 6c-8 3-38 3-46 0z" fill="#f2e2ff" opacity=".9"/><path d="M14 30c3 2 6 4 8 7M50 30c-3 2-6 4-8 7" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35" fill="none"/></svg>',
-sons:'<svg viewBox="0 0 64 64"><ellipse cx="30" cy="57" rx="16" ry="3" fill="#000" opacity=".22"/><path d="M26 12l26-6v34" stroke="url(#g3Nt)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M26 12v34" stroke="url(#g3Nt)" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="18" cy="47" rx="10" ry="8" fill="url(#g3Nt)"/><ellipse cx="44" cy="41" rx="10" ry="8" fill="url(#g3Nt)"/><ellipse cx="15" cy="44" rx="3" ry="2" fill="#fff" opacity=".55"/><ellipse cx="41" cy="38" rx="3" ry="2" fill="#fff" opacity=".55"/></svg>',
-sleep:'<svg viewBox="0 0 64 64"><path d="M40 6a20 20 0 1 0 18 28A16 16 0 0 1 40 6z" fill="url(#g3Mn)"/><path d="M14 52a9 9 0 0 1 2-17 12 12 0 0 1 23-2 8 8 0 0 1 12 6 7 7 0 0 1-1 13z" fill="url(#g3Cl)"/><circle cx="50" cy="14" r="2" fill="#fff" opacity=".8"/><circle cx="57" cy="24" r="1.300" fill="#fff" opacity=".7"/></svg>',
-pump:'<svg viewBox="0 0 64 64"><g transform="rotate(14 32 32)"><ellipse cx="34" cy="60" rx="12" ry="3" fill="#000" opacity=".22"/><path d="M14 8h26l-7 14H21z" fill="url(#g3Tl)"/><rect x="21" y="21" width="12" height="7" rx="2" fill="#178c7d"/><path d="M33 23h8a5 5 0 0 1 5 5v6" stroke="#2fb5a3" stroke-width="3.500" fill="none" stroke-linecap="round"/><rect x="18" y="28" width="20" height="30" rx="7" fill="url(#g3Gl)"/><path d="M18 42h20v9a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7z" fill="url(#g3Mk)"/></g></svg>',
-temp:'<svg viewBox="0 0 64 64"><g transform="rotate(40 32 32)"><rect x="26" y="4" width="12" height="40" rx="6" fill="url(#g3Th)"/><rect x="30" y="16" width="4" height="26" rx="2" fill="#ea4f5f"/><circle cx="32" cy="48" r="10" fill="url(#g3Rd)"/><path d="M29 8v24" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/></g></svg>',
-med:'<svg viewBox="0 0 64 64"><g transform="rotate(18 32 32)"><ellipse cx="32" cy="59" rx="13" ry="3" fill="#000" opacity=".22"/><rect x="20" y="6" width="24" height="11" rx="3" fill="#7e8b2f"/><rect x="17" y="15" width="30" height="42" rx="7" fill="url(#g3Md)"/><rect x="22" y="27" width="20" height="14" rx="3" fill="#fff" opacity=".55"/><path d="M22 20v32" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".45"/></g></svg>'};
-$$('#hQuick button').forEach(b=>{$('.ic3',b).innerHTML=IC[b.dataset.q];});
-const RLEN=565.5;
-function ringPos(p){const a=(135+270*p)*Math.PI/180;return[150+120*Math.cos(a),150+120*Math.sin(a)];}
-const hmFmt=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h?`${h}<small>h</small>${p2(r)}`:`${r}<small>min</small>`;};
-function renderMain(){
-  if(!$('#s-main'))return;
-  const now=Date.now(),act=timerActive(),lf=lastFeed(),n=nextInfo(),ring=$('#hRing');
-  $('#hmDate').textContent=$('#today')?.textContent||'';$('#hmName').textContent=D.baby||'Bebê';
-  let p=0,late=false;
-  if(act){
-    const e=elapsedMs(),s=curSide();
-    $('#hrL').textContent=D.timer.running?(s==='B'?'Mamadeira':'Mamando'):'Pausado';
-    $('#hrV').innerHTML=hmsStr(e);
-    $('#hrS').textContent=s==='B'?`${D.ml} ml`:SIDE[s];
-    p=Math.min(1,e/(30*60000));
-  }else if(lf){
-    const since=(now-(lf.start+lf.dur*1000))/60000;
-    $('#hrL').textContent='Última mamada há';$('#hrV').innerHTML=hmFmt(since);
-    $('#hrS').textContent=`${clock(lf.start)} · ${feedName(lf)}`;
-    p=Math.min(1,(now-lf.start)/(D.interval*60000));late=n&&now>n.due;
-  }else{$('#hrL').textContent='Nenhuma mamada ainda';$('#hrV').innerHTML='—';$('#hrS').textContent='Toque em + para registrar';}
-  ring.classList.toggle('run',act&&D.timer.running);ring.classList.toggle('late',!!late&&!act);
-  $('#hrFg').style.strokeDashoffset=(RLEN*(1-Math.max(.001,p))).toFixed(1);
-  const[x,y]=ringPos(p),dot=$('#hrDot');dot.style.left=(x/300*100)+'%';dot.style.top=(y/300*100)+'%';
-  const hn=$('#hNext');
-  if(act||!n)hn.textContent='';
-  else{hn.classList.toggle('late',now>n.due);hn.innerHTML=now>n.due?`Próxima era às <b>${clock(n.due)}</b> · ${SIDE_C[n.side].toLowerCase()}`:`Próxima às <b>${clock(n.due)}</b> · seio ${SIDE_C[n.side].toLowerCase()}`;}
-  $$('#hQuick button').forEach(b=>b.classList.toggle('on',act&&((b.dataset.q==='bottle')===(curSide()==='B'))&&(b.dataset.q==='breast'||b.dataset.q==='bottle')));
-  const t0=sod(now),fs=D.feeds.filter(f=>sod(f.start)===t0),dz=(D.dia&&D.dia.log||[]).filter(e=>sod(e.t)===t0).length,ml=fs.reduce((a,f)=>a+(f.side==='B'?f.ml||0:0),0);
-  $('#hSum').innerHTML=`Hoje · <b>${fs.length}</b> mamada${fs.length===1?'':'s'} · <b>${dz}</b> fralda${dz===1?'':'s'}${ml?` · <b>${ml}</b> ml`:''}`;
-  renderRunbar();
-}
-function renderRunbar(){
-  const act=timerActive();app.classList.toggle('running',act);if(!act)return;
-  const s=curSide();$('#rbIc').innerHTML=IC[s==='B'?'bottle':'breast'];
-  $('#rbT').textContent=hmsStr(elapsedMs());$('#rbS').textContent=s==='B'?`${D.ml} ml`:SIDE_C[s];
-  $('#rbPI').innerHTML=D.timer.running?'<rect x="6" y="5" width="4.500" height="14" rx="1.500"/><rect x="13.500" y="5" width="4.500" height="14" rx="1.500"/>':'<path d="M8 5v14l11-7z"/>';
-  $('#rbPlay').setAttribute('aria-label',D.timer.running?'Pausar':'Continuar');
-}
-function openFeed(kind){
-  if(!timerActive()){kindSel=kind;manSide=null;}
-  renderSides();go('home');
-}
-$('#hRing').addEventListener('click',()=>{haptic('soft');openFeed(timerActive()?kindSel:'breast');});
-$('#hNext').addEventListener('click',()=>{haptic('select');go('alarm',true);});
-$('#hQuick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic('select');const q=b.dataset.q;
-  if(q==='breast'||q==='bottle')openFeed(q);else if(q==='diaper')go('dia');else go('sons',true);});
-$('#rbOpen').addEventListener('click',()=>{haptic('soft');go('home');});
-$('#rbPlay').addEventListener('click',()=>{D.timer.running?pauseTimer():startTimer();renderMain();});
-$('#rbStop').addEventListener('click',()=>{$('#bStop').click();setTimeout(renderMain,60);});
-$('#setGoAl').addEventListener('click',()=>{haptic('select');go('alarm');});
-$('#setGoDia').addEventListener('click',()=>{haptic('select');go('dia');});
-const PLUS=[['breast','Amamentação'],['bottle','Mamadeira'],['diaper','Fralda'],['sleep','Sono',1],['pump','Ordenha',1],['temp','Temperatura',1],['med','Remédio',1],['sons','Sons']];
-function openPlus(){
-  openSheet(`<div class="pgrid">${PLUS.map(([k,l,soon])=>`<button data-k="${k}" class="${soon?'soon':''}">${soon?'<span class="tag">EM BREVE</span>':''}<i class="ic3">${IC[k]}</i>${l}</button>`).join('')}</div>`,c=>{
-    $('.pgrid',c).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
-      if(b.classList.contains('soon')){haptic('light');toast(`${b.textContent.replace('EM BREVE','').trim()} chega na próxima etapa`);return;}
-      closeSheet();haptic('select');
-      if(k==='breast'||k==='bottle')openFeed(k);else if(k==='diaper')go('dia');else go('sons',true);});
-  });
-}
-ENTER.main=renderMain;
-setInterval(()=>{if(cur==='main'||timerActive())renderMain();},1000);
-
 const atClock=(hh,mm,ref)=>{const d=new Date(ref);d.setHours(hh,mm,0,0);if(d.getTime()>ref)d.setDate(d.getDate()-1);return d.getTime();};
 const clk=s=>{const[h,m]=s.split(':');return[+h,+m];};
 const getE=()=>meC?atClock(...clk(meC),Date.now()):Date.now();
@@ -1473,7 +1302,7 @@ function afterTimerChange(){
   const run=D.timer.running,act=timerActive();
   $('#ctrlT').classList.toggle('running',run);
   $('#bStop').classList.toggle('hide',!act);$('#bDiscard').classList.toggle('hide',!act);
-  fd.cls('run',run);renderSides();renderNext();lockScreen(run);updateManualStart();renderCenter();renderRunbar();
+  fd.cls('run',run);renderSides();renderNext();lockScreen(run);updateManualStart();renderCenter();
   if(mode==='timer')fd.set(Math.min(60,elapsedMs()/60000));
 }
 function startTimer(){
@@ -1523,7 +1352,7 @@ function flyToMural(fromEl,text,side){
 }
 async function commit(f,fromEl){
   sideSel=null;
-  if(cur==='home')await flyToMural(fromEl,`${fmtDur(f.dur)} · ${SIDE_C[f.side]}`,f.side);
+  await flyToMural(fromEl,`${fmtDur(f.dur)} · ${SIDE_C[f.side]}`,f.side);
   haptic('success');
   fd.sweep(mode==='manual'?D.manual:0,700);
   afterTimerChange();renderHome(f.id);
@@ -1803,14 +1632,13 @@ $('#nameOk').addEventListener('click',nameNext);
 $('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#nameIn').blur();nameNext();}});
 ENTER.name=()=>{$('#nameIn').value=D.baby;};
 ENTER.interval=()=>{if(!obDial)obDial=intervalDial($('#obDial'),D.interval,v=>{D.interval=v;save();});};
-$('#ivDone').addEventListener('click',()=>{D.onboarded=true;save();haptic('success');renderHome();go('main');});
+$('#ivDone').addEventListener('click',()=>{D.onboarded=true;save();haptic('success');renderHome();go('home');});
 
 /* ================= clock / lifecycle ================= */
 function renderAll(){renderHome();if(histBuilt)renderHist(false);updateAlarmView();renderSettings();}
 function slowTick(){
   if(cur==='home'){renderNext();$$('[data-ago]').forEach(s=>{s.textContent=ago(+s.dataset.ago);});if(mode==='manual')updateManualStart();}
   if(cur==='alarm')updateAlarmView();
-  if(cur==='main')renderMain();
   checkAlarm();
 }
 let tickN=0;
@@ -1828,7 +1656,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.cbtn,.sid
 /* boot */
 mode='timer';
 renderHome();afterTimerChange();
-if(D.onboarded){setBg('main');go('main');}else{setBg('light');go('promise');}
+if(D.onboarded){setBg('main');go('home');}else{setBg('light');go('promise');}
 syncToggles();
 
 /* ================= sons: ninar, ruído branco, natureza ================= */
