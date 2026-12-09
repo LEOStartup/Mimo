@@ -1,4 +1,4 @@
-const CACHE='mimo-v42';
+const CACHE='mimo-v44';
 const CORE=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);await self.skipWaiting();})());});
