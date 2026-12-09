@@ -246,6 +246,10 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 @keyframes squeezeL{50%{transform:scale(calc(.6 + .4*var(--lv,1) - .05),calc(.46 + .54*var(--lv,1) + .04))}}
 @keyframes squeezeR{50%{transform:scale(calc(-.6 - .4*var(--lv,1) + .05),calc(.46 + .54*var(--lv,1) + .04))}}
 @media (prefers-reduced-motion:reduce){.sorb svg{animation:none!important}}
+.burpsum{position:relative;margin:14px 0 4px;padding:11px 14px 15px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-line);font-size:13px;color:var(--fg-dim);overflow:hidden}
+.burpsum b{color:var(--fg);font-weight:700}
+.burpsum i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:linear-gradient(90deg,#ffb18a,#b6a8ff);border-radius:0 4px 4px 0}
+.askb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px;align-items:center}.askb .btn{margin:0!important;width:100%}
 .burp{display:flex;align-items:center;gap:8px;margin-top:12px;transition:opacity .3s}
 .burp.dim{opacity:.4}
 .burp span{font-size:12.5px;color:var(--fg-dim);font-weight:600;margin-right:auto;padding-left:4px}
@@ -643,6 +647,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
             <div class="nl"><b id="hLbl"></b><span id="hSub"></span></div>
             <button id="hNext" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
+          <div class="burpsum rise" id="hBurp" style="--d:3;display:none"></div>
           <div class="view on" id="vWeek">
             <div class="tiles" id="wTiles"></div>
             <div class="chartbox"><div class="sc-t" style="margin:-4px 0 14px -26px">Minutos por dia</div><div class="plot" id="wPlot"></div><div class="labs" id="wLabs"></div><div class="tip" id="wTip"></div></div>
@@ -713,6 +718,7 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
             <button class="row" id="setAl" role="switch" aria-checked="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></svg><span class="t">Alarme da próxima mamada</span><span class="sw"></span></button>
             <button class="row" id="setSnd" role="switch" aria-checked="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span class="t">Sons</span><span class="sw"></span></button>
             <button class="row" id="setHap" role="switch" aria-checked="true"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/></svg><span class="t">Vibração</span><span class="sw"></span></button>
+            <button class="row" id="setBurp" role="switch" aria-checked="true"><svg viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.800-7-6.500C5 10 9 6 12 3c3 3 7 7 7 11.500 0 3.700-3 6.500-7 6.500z"/></svg><span class="t">Perguntar se arrotou</span><span class="sw"></span></button>
           </div>
           <div class="grp rise" style="--d:2">Dados</div>
           <div class="rows rise" style="--d:3">
@@ -781,7 +787,7 @@ const framed=()=>innerWidth>520;
 
 /* ================= storage ================= */
 const KEY='mimo.v1';
-const defaults=()=>({baby:'',interval:180,alarmOn:true,sound:true,haptics:true,onboarded:false,feeds:[],timer:{running:false,startedAt:0,acc:0,t0:0,side:null},dueOverride:0,firedFor:0,manual:10,alarmVol:.8,gender:'',pl:{id:'brahms',loop:true,vol:.7,timer:0,mine:[]},dia:{log:[],packs:[],kind:'x',active:''}});
+const defaults=()=>({baby:'',interval:180,alarmOn:true,askBurp:true,sound:true,haptics:true,onboarded:false,feeds:[],timer:{running:false,startedAt:0,acc:0,t0:0,side:null},dueOverride:0,firedFor:0,manual:10,alarmVol:.8,gender:'',pl:{id:'brahms',loop:true,vol:.7,timer:0,mine:[]},dia:{log:[],packs:[],kind:'x',active:''}});
 function load(){
   try{const j=JSON.parse(localStorage.getItem(KEY)||'null');
     if(j&&typeof j==='object'){const d=Object.assign(defaults(),j);d.timer=Object.assign(defaults().timer,j.timer||{});if(!Array.isArray(d.feeds))d.feeds=[];d.pl=Object.assign(defaults().pl,j.pl||{});if(!Array.isArray(d.pl.mine))d.pl.mine=[];d.dia=Object.assign(defaults().dia,j.dia||{});if(!Array.isArray(d.dia.log))d.dia.log=[];if(!Array.isArray(d.dia.packs))d.dia.packs=[];return d;}
@@ -1250,6 +1256,15 @@ async function commit(f,fromEl){
   afterTimerChange();renderHome(f.id);
   const n=$(`#mlist [data-id="${f.id}"]`);if(n)n.scrollIntoView({behavior:'smooth',block:'center'});
   $$('.side').forEach(b=>{b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');});
+  if(D.askBurp!==false&&typeof f.burp!=='boolean')askBurp(f);
+}
+function askBurp(f){
+  const set=v=>{if(v===null){closeSheet();return;}f.burp=v;save();haptic('success');closeSheet();renderMural();renderBurp();};
+  openSheet(`<h3>O bebê arrotou?</h3><p>${SIDE[f.side]} · ${fmtDur(f.dur)}</p>
+    <div class="askb"><button class="btn" id="abY"><span class="lbl">Sim</span></button><button class="btn ghost" id="abN"><span class="lbl">Não</span></button></div>
+    <button class="link" id="abX">Agora não</button>`,c=>{
+    $('#abY',c).onclick=()=>set(true);$('#abN',c).onclick=()=>set(false);$('#abX',c).onclick=()=>set(null);
+  });
 }
 let wl=null;
 async function lockScreen(on){try{if(on&&navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;});}else if(!on&&wl){await wl.release();wl=null;}}catch(e){wl=null;}}
@@ -1270,7 +1285,8 @@ function dayLabel(ts){
 function renderDayList(){
   const d=H.sel,list=D.feeds.filter(f=>sod(f.start)===d),tot=list.reduce((a,f)=>a+f.dur,0);
   $('#dayTitle').textContent=dayLabel(d);
-  $('#dayTot').textContent=list.length?`${list.length} mamada${list.length>1?'s':''} · ${fmtMin(tot/60)}`:'';
+  const bk=list.filter(f=>typeof f.burp==='boolean'),by=bk.filter(f=>f.burp).length;
+  $('#dayTot').textContent=list.length?`${list.length} mamada${list.length>1?'s':''} · ${fmtMin(tot/60)}${bk.length?` · arrotou ${by}/${bk.length}`:''}`:'';
   $('#dayList').style.paddingLeft=list.length?'':'0';
   $('#dayList').innerHTML=list.length?muralHTML(list,{ago:d===sod(Date.now())}):(D.feeds.length?`<div class="empty">${EMPTY_I}<b>Sem mamadas neste dia</b>Toque em outro dia para ver o mural.</div>`:`<div class="empty">${EMPTY_I}<b>Ainda não há registros</b>Registre mamadas na aba Hoje ou veja como o histórico fica com dados de exemplo.<button class="btn sm" data-act="demo"><span class="lbl">Carregar dados de exemplo</span></button></div>`);
 }
@@ -1343,7 +1359,14 @@ function renderHist(anim=true){
   histBuilt=true;const bd=byDay();
   $('#vWeek').classList.toggle('on',H.range==='week');$('#vMonth').classList.toggle('on',H.range==='month');
   H.range==='week'?renderWeek(bd,anim):renderMonth(bd,anim);
-  renderDayList();renderTable();
+  renderDayList();renderTable();renderBurpSum();
+}
+function renderBurpSum(){
+  const a=H.range==='week'?weekStart(H.anchor):new Date(new Date(H.anchor).getFullYear(),new Date(H.anchor).getMonth(),1).getTime();
+  const b=H.range==='week'?addDays(a,7):new Date(new Date(H.anchor).getFullYear(),new Date(H.anchor).getMonth()+1,1).getTime();
+  const l=D.feeds.filter(f=>f.start>=a&&f.start<b&&typeof f.burp==='boolean'),y=l.filter(f=>f.burp).length,el=$('#hBurp');
+  if(!l.length){el.style.display='none';return;}
+  el.style.display='';el.innerHTML=`<b>Arrotou</b> em ${y} de ${l.length} mamada${l.length>1?'s':''} registrada${l.length>1?'s':''} <i style="--p:${Math.round(y/l.length*100)}%"></i>`;
 }
 ENTER.hist=()=>renderHist(true);
 $('#rangeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.r===H.range)return;
@@ -1442,13 +1465,14 @@ function checkAlarm(){
 /* ================= AJUSTES ================= */
 function syncToggles(){
   $('#alOn').setAttribute('aria-checked',String(D.alarmOn));$('#setAl').setAttribute('aria-checked',String(D.alarmOn));
-  $('#setSnd').setAttribute('aria-checked',String(HX.sound));$('#setHap').setAttribute('aria-checked',String(HX.on));
+  $('#setSnd').setAttribute('aria-checked',String(HX.sound));$('#setHap').setAttribute('aria-checked',String(HX.on));$('#setBurp').setAttribute('aria-checked',String(D.askBurp!==false));
   const s=$('#tgS'),h=$('#tgH');s.setAttribute('aria-pressed',String(HX.sound));s.textContent=HX.sound?'Som ligado':'Som desligado';
   h.setAttribute('aria-pressed',String(HX.on));h.textContent=HX.on?'Vibração ligada':'Vibração desligada';
 }
 function toggleSound(){HX.sound=!HX.sound;D.sound=HX.sound;save();syncToggles();if(HX.sound){actx();snd('select');}}
 function toggleHaptics(){HX.on=!HX.on;D.haptics=HX.on;save();syncToggles();if(HX.on)haptic('select',true);}
 $('#setSnd').addEventListener('click',toggleSound);$('#tgS').addEventListener('click',toggleSound);
+$('#setBurp').addEventListener('click',()=>{D.askBurp=D.askBurp===false;save();syncToggles();haptic('select',true);});
 $('#setHap').addEventListener('click',toggleHaptics);$('#tgH').addEventListener('click',toggleHaptics);
 function renderSettings(){$('#setName').value=D.baby;$('#setIvV').textContent=fmtMin(D.interval);syncToggles();}
 ENTER.set=renderSettings;
