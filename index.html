@@ -202,8 +202,8 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.028em;font-weight:70
 /* A2: anel fino */
 .dial.a2{--a2p:#a99bff}
 .dial.a2::before{opacity:.12}
-.a2trk{fill:none;stroke:#3d2f7a;stroke-width:8}
-.a2arc{fill:none;stroke:var(--a2p);stroke-width:8;stroke-linecap:round;transition:stroke .4s}
+.a2trk{fill:none;stroke:#3d2f7a;stroke-width:6}
+.a2arc{fill:none;stroke:var(--a2p);stroke-width:6;stroke-linecap:round;transition:stroke .4s}
 .a2dot{fill:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
 .dial.a2 .dcenter .tm{font-size:64px;font-weight:200;background:none;color:#fff;-webkit-text-fill-color:#fff}
 .dial.a2 .dcenter .tm.sm{font-size:50px}
@@ -947,7 +947,7 @@ function makeDial(host,cfg){
   let labels='';(cfg.labels||[]).forEach(l=>{const[x,y]=pt(l.deg,127);labels+=`<text class="dlbl" x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}">${l.t}</text>`;});
   host.classList.add('dial');if(ro)host.classList.add('ro');
   const a2=!!cfg.a2,L2=2*Math.PI*R;if(a2)host.classList.add('a2');
-  host.innerHTML=a2?`<svg viewBox="-14 -14 328 328" aria-hidden="true"><circle class="a2trk" cx="150" cy="150" r="${R}"/><circle class="a2arc" cx="150" cy="150" r="${R}" transform="rotate(-90 150 150)" stroke-dasharray="0 ${L2}"/><g class="darcs"></g><g class="hdl"><g class="hb"><circle class="a2dot" r="7"/></g></g></svg><div class="dcenter"><div class="k"></div><div class="tm"></div><div class="du"></div></div>`:`<svg viewBox="-14 -14 328 328" aria-hidden="true"><defs><linearGradient id="${id}a" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="250" y2="250"><stop offset="0" style="stop-color:var(--da)"/><stop offset="1" style="stop-color:var(--db)"/></linearGradient><radialGradient id="${id}h" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8e2ff"/></radialGradient></defs><circle class="dglow" cx="150" cy="150" r="70"/><circle class="ddisc" cx="150" cy="150" r="90"/><circle class="dtrack" cx="150" cy="150" r="108"/>${ticks}${labels}<g class="darcs"></g><g class="hdl"><g class="hb"><circle r="15" fill="url(#${id}h)" stroke="rgba(255,255,255,.7)"/><circle r="10" style="fill:var(--hc)" opacity=".55"/>${cfg.icon||''}</g></g></svg><div class="dcenter"><div class="k"></div><div class="tm"></div><div class="du"></div></div>`;
+  host.innerHTML=a2?`<svg viewBox="-14 -14 328 328" aria-hidden="true"><circle class="a2trk" cx="150" cy="150" r="${R}"/><circle class="a2arc" cx="150" cy="150" r="${R}" transform="rotate(-90 150 150)" stroke-dasharray="0 ${L2}"/><g class="darcs"></g><g class="hdl"><g class="hb"><circle class="a2dot" r="5.5"/></g></g></svg><div class="dcenter"><div class="k"></div><div class="tm"></div><div class="du"></div></div>`:`<svg viewBox="-14 -14 328 328" aria-hidden="true"><defs><linearGradient id="${id}a" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="250" y2="250"><stop offset="0" style="stop-color:var(--da)"/><stop offset="1" style="stop-color:var(--db)"/></linearGradient><radialGradient id="${id}h" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8e2ff"/></radialGradient></defs><circle class="dglow" cx="150" cy="150" r="70"/><circle class="ddisc" cx="150" cy="150" r="90"/><circle class="dtrack" cx="150" cy="150" r="108"/>${ticks}${labels}<g class="darcs"></g><g class="hdl"><g class="hb"><circle r="15" fill="url(#${id}h)" stroke="rgba(255,255,255,.7)"/><circle r="10" style="fill:var(--hc)" opacity=".55"/>${cfg.icon||''}</g></g></svg><div class="dcenter"><div class="k"></div><div class="tm"></div><div class="du"></div></div>`;
   const segG=$('.darcs',host),hdl=$('.hdl',host),kEl=$('.k',host),tmEl=$('.tm',host),duEl=$('.du',host);
   const cc={},a2arc=a2&&$('.a2arc',host);
   const NSEG=90,SEG=360/NSEG;segG.innerHTML='<path/>'.repeat(NSEG);const segs=[...segG.children];
